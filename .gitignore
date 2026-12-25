@@ -1,0 +1,72 @@
+# Local reference materials
+/Reference Project/
+/Flood AI.pdf
+*.pdf
+
+# Local configuration and credentials
+.env*
+*.env
+.envrc
+.streamlit/
+secrets.*
+*credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+.netrc
+
+# Python environments and generated files
+.venv*/
+venv*/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage*
+htmlcov/
+build/
+dist/
+node_modules/
+*.log
+*.tmp
+
+# Datasets, serialized models and runtime output
+data/
+datasets/
+models/
+artifacts/
+outputs/
+checkpoints/
+*.csv*
+*.tsv
+*.parquet
+*.feather
+*.json*
+*.xlsx
+*.nc
+*.grib*
+*.npy
+*.npz
+*.db
+*.sqlite*
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.pt
+*.h5
+*.zip
+*.gz
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
