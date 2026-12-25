@@ -7,7 +7,8 @@
 .env*
 *.env
 .envrc
-.streamlit/
+.streamlit/*
+!/.streamlit/config.toml
 secrets.*
 *credentials*
 *.pem

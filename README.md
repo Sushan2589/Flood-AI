@@ -30,6 +30,16 @@ Nepal's Department of Hydrology and Meteorology and the Copernicus Climate Data 
 
 ## Development status
 
-Initial repository setup for ForgeHacks December 2026. The reserved directories are `pages/` for Streamlit views and `services/` for data access, forecasting and notifications.
+The Streamlit Overview runs on a fixed fictional snapshot for Singati. Explore the discharge chart, pan or zoom the illustrated basin, and select **View forecast** for the sample range. Refresh reloads the same data. The generated terrain and station positions are illustrative.
 
-There is no runnable application, trained model or active warning service in this repository. Forecasts and warning thresholds will require local validation before operational use.
+No live APIs, model inference or notifications are connected. Do not use this demo for flood decisions.
+
+## Run locally
+
+From the repository root with Python 3.13 on Windows PowerShell, run
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m streamlit run app.py
+```
