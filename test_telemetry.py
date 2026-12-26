@@ -1,0 +1,50 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+
+from services import telemetry as api
+
+
+class TelemetryTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 7, 18, 9, tzinfo=timezone.utc)
+        self.days = [(self.now.date()+timedelta(days=i)).isoformat() for i in range(-7, 2)]
+        self.rivers = [
+            dict(location_id=i, utc_offset_seconds=0, daily_units={"river_discharge": "m³/s"},
+                 daily=dict(time=self.days, river_discharge=list(range(9))))
+            for i in range(3)
+        ]
+        self.weather = dict(utc_offset_seconds=0, daily_units=dict(
+            precipitation_sum="mm", temperature_2m_max="°C", temperature_2m_min="°C"),
+            daily=dict(time=self.days[:-1], precipitation_sum=[0]*8,
+                       temperature_2m_max=[8]*8, temperature_2m_min=[-2]*8))
+
+    def snapshot(self):
+        return api.fetch(lambda url, params: self.rivers if url == api.FLOOD else self.weather,
+                         self.now)
+
+    def test_dates_and_zero(self):
+        self.rivers[0]["daily"]["time"] = self.days[::-1]
+        snap = self.snapshot()
+        self.assertEqual(snap.flow["Gongar"][-1], 0)
+        self.assertEqual(snap.rain, (0,)*7)
+        self.assertEqual(snap.low, -2)
+        self.assertIsNone(snap.soil)
+
+    def test_invalid(self):
+        for value in [None, -1, float("nan"), "bad"]:
+            self.rivers[1]["daily"]["river_discharge"][0] = value
+            with self.assertRaises(ValueError):
+                self.snapshot()
+
+    def test_stale(self):
+        self.weather["daily"]["time"] = ["2020-01-01"] + self.days[:7-1] + self.days[7:8]
+        with self.assertRaises(KeyError):
+            self.snapshot()
+
+    def test_fallback(self):
+        for problem in [TimeoutError(), ValueError()]:
+            with patch.object(api, "fetch", side_effect=problem):
+                snapshot, reason = api.load()
+                self.assertIsNone(snapshot)
+                self.assertTrue(reason)
