@@ -67,3 +67,8 @@ Install the extra dependencies in the existing environment and restart Streamlit
 Open **Forecast**, select **Singati** with demo mode off, and choose **Run experimental model**. The app reads the original local bundle from `Reference Project/tamakoshi_ultimate_model.joblib` or the same trusted file under `models/`. The bundle is excluded from Git. A clean checkout without it can still run the standard dashboard. Never load untrusted joblib files.
 
 The model estimates today's UTC daily flow from yesterday's completed inputs. It uses a different Singati river cell from the main chart. Two retrospective comparisons favored persistence over this model. See [model validation](VALIDATION.md) for the results and limitations.
+
+
+## Retraining and benchmark
+
+See [the 1997–2025 benchmark](BENCHMARK.md) for download, training and evaluation commands. The selected ExtraTrees candidate improved average test error but missed more high-flow days than the reference. The experimental dashboard continues to use the original local model.

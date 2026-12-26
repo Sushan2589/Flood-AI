@@ -50,9 +50,44 @@ class LearningTests(unittest.TestCase):
 
     def test_metrics(self):
         import numpy as np
+        from importlib.util import find_spec
+        if not find_spec("sklearn"):
+            self.skipTest("Optional model dependencies missing")
         from benchmark import flag_stats, flow_stats, paired_interval
         observed = np.array([False, True, True])
         flags = np.array([True, False, True])
         self.assertEqual(flag_stats(observed, flags), dict(hits=1, missed=1, false_flags=1))
         self.assertEqual(flow_stats(np.array([1., 7.]), np.array([2., 4.]))["mae"], 2)
         self.assertEqual(paired_interval(np.zeros(30)), [0., 0.])
+
+    def test_validation_choices_ignore_holdout(self):
+        from unittest.mock import patch
+        import numpy as np
+        from importlib.util import find_spec
+        if not find_spec("sklearn"):
+            self.skipTest("Optional model dependencies missing")
+        from sklearn.dummy import DummyClassifier, DummyRegressor
+        from services.learning import samples
+        from train import train
+
+        rows = [sample(d, 8 if d.day % 2 else 1)
+                for year in range(2019, 2024) for d in days_in(year)]
+        x, y = samples(rows)
+
+        def fit(labels):
+            choices = ({"flowModel": DummyRegressor()}, {"scoreModel": DummyClassifier()})
+            with patch("train.candidates", return_value=choices):
+                return train(x, labels)
+
+        one = fit(y)
+        altered = y.copy()
+        altered.loc[[d.year == 2023 for d in y.index]] = 12345
+        two = fit(altered)
+        for task in one:
+            self.assertEqual(one[task]["validation"], two[task]["validation"])
+            name = one[task]["winner"]
+            a, b = [result[task]["fitted"][name] for result in (one, two)]
+            if task == "flow":
+                np.testing.assert_equal(a.predict(x), b.predict(x))
+            else:
+                np.testing.assert_equal(a.predict_proba(x), b.predict_proba(x))
