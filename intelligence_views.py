@@ -90,3 +90,104 @@ def high_flow(data):
         st.info("No matching days for this period.")
     else:
         st.dataframe(subset.round(3))
+
+
+
+@st.cache_resource(show_spinner=False)
+def _candidates(version):
+    from services.candidates import load
+    from threading import Lock
+    return Lock(), load()
+
+
+def local_bundle():
+    from services.candidates import FILE
+    try:
+        return _candidates(FILE.stat().st_mtime_ns)
+    except FileNotFoundError:
+        st.info("Local candidates missing. See the retraining steps in README.md.")
+    except ImportError:
+        st.info("Install requirements-model.txt to load the local estimators.")
+    except Exception:
+        st.error("The local bundle failed verification. See the trusted model setup in README.md.")
+    return None
+
+
+def feature_view():
+    from services.candidates import importance
+    resource = local_bundle()
+    if not resource:
+        return
+    lock, bundle = resource
+    options = {"ExtraTrees · discharge": ("flow", "ExtraTrees"),
+               "LightGBM · discharge": ("flow", "LightGBM"),
+               "LightGBM · high flow": ("event", "LightGBM")}
+    left, right = st.columns(2)
+    task, name = options[left.selectbox("Estimator", list(options))]
+    count = right.slider("Top features", 5, 20, 10)
+    with lock:
+        weights = importance(bundle, task, name)
+    top = weights.head(count).sort_values()
+    method = "impurity reduction" if name == "ExtraTrees" else "split gain"
+    st.subheader(f"Top {count} features · {top.sum():.1f}% of total {method}")
+    fig = go.Figure(go.Bar(x=top.values, y=top.index.str.replace("_", " "), orientation="h",
+                           marker_color="#2884da", texttemplate="%{x:.2f}%", textposition="auto"))
+    fig.update_layout(height=105+count*33, margin=dict(t=5, b=15, l=10, r=20),
+                      xaxis_title="Share of total importance (%)", yaxis_automargin=True)
+    st.plotly_chart(fig, config={"displayModeBar": False})
+    st.caption("Global training importance, not a causal explanation or an attribution for a single day. "
+               "Correlated features can share importance. Compare ranks within one estimator.")
+    with st.expander("Feature guide"):
+        st.write("Main is the Singati grid cell. Upper is Gongar, lower is Lower Tamakoshi, "
+                 "and glacier is Tsho Rolpa. Mean3 and mean7 are trailing daily averages. "
+                 "Change is the latest daily difference. Peak7 is the seven-day maximum.")
+
+
+def current():
+    import logging
+    from datetime import datetime, timezone
+    from services import ensemble, model_inputs
+    from services.candidates import estimates
+    from model_panel import _resource
+
+    today = datetime.now(timezone.utc).date()
+    st.caption("Reference coordinates only · Estimates for today from the previous seven completed UTC days. "
+               "This comparison does not replace the main forecast or send alerts.")
+    if st.session_state.get("demo_mode", False):
+        st.info("Switch off Use demo data to request current inputs.")
+        return
+    if st.button("Compare current estimates", type="primary"):
+        st.session_state.pop("paired_estimates", None)
+        resource = local_bundle()
+        if not resource:
+            return
+        with st.spinner("Loading both model bundles and checking four reference locations…"):
+            try:
+                lock, bundle = resource
+                ref_lock, reference = _resource()
+                rows = model_inputs.history(today)
+                with lock:
+                    flows, score = estimates(bundle, rows)
+                with ref_lock:
+                    result = ensemble.predict(reference, [rows])[0]
+                flows.update(Reference=result.flow, Persistence=rows[-1].main)
+                st.session_state.paired_estimates = (today, flows, score, result.score)
+            except FileNotFoundError:
+                st.info("The trusted reference bundle is missing. See README.md.")
+            except Exception:
+                logging.exception("Paired comparison failed")
+                st.error("No comparison produced. Check the model setup and input feeds.")
+    saved = st.session_state.get("paired_estimates")
+    if not saved or saved[0] != today:
+        return
+    _, flows, score, reference_score = saved
+    st.subheader(f"{today:%d %b %Y} UTC · Singati")
+    a, b, c = st.columns(3)
+    a.metric("ExtraTrees · m³/s", f"{flows['ExtraTrees']:.3f}", border=True)
+    b.metric("Reference · m³/s", f"{flows['Reference']:.3f}", border=True)
+    c.metric("Absolute gap · m³/s", f"{abs(flows['ExtraTrees']-flows['Reference']):.3f}", border=True)
+    st.bar_chart({"Model": list(flows), "Flow (m³/s)": list(flows.values())},
+                 x="Model", y="Flow (m³/s)", height=300)
+    st.write(f"High-flow scores · LightGBM **{score:.2%}** · Reference **{reference_score:.2%}**")
+    st.caption("The latest seven days use the live weather feed. Training used archived weather. "
+               "Differences across these sources can affect model behavior.")

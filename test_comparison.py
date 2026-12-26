@@ -33,3 +33,24 @@ class ComparisonTests(unittest.TestCase):
         app.radio[0].set_value("High-flow detection").run()
         self.assertFalse(app.exception)
         self.assertIn("366", app.subheader[0].value)
+
+    def test_untrusted_bundle(self):
+        from unittest.mock import patch
+        from services import candidates
+        with patch.object(candidates, "FILE") as file:
+            file.read_bytes.return_value = b"invalid"
+            with self.assertRaises(ValueError):
+                candidates.load()
+
+    @unittest.skipUnless((ROOT/"candidates.joblib").exists(), "Candidates unavailable")
+    def test_saved_estimators(self):
+        from services.candidates import load, importance, estimates
+        from download_history import archive
+        bundle = load()
+        for task, name in [("flow", "ExtraTrees"), ("flow", "LightGBM"), ("event", "LightGBM")]:
+            self.assertAlmostEqual(importance(bundle, task, name).sum(), 100)
+        flows, score = estimates(bundle, archive()[-8:-1])
+        last = read_holdout(ROOT/"holdout.csv").iloc[-1]
+        for name, value in flows.items():
+            self.assertAlmostEqual(value, last[name])
+        self.assertAlmostEqual(score, last.score_LightGBM)
