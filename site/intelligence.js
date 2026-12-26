@@ -21,11 +21,12 @@ connect((d,out)=>{
    <div class="members"><div class="label">03 / Six estimates · m³/s</div>
    <p>Open a model to see how it works.</p>
    ${entries.map(([k,v])=>`<details><summary>${models[k][0]}<strong>${fmt(v)}</strong>
-    <span style="width:${Math.max(0,v/max*100)}%"></span></summary><p>${models[k][1]}</p></details>`).join('')}
+    <span style="width:${Math.max(0,v/max*100)}%"></span></summary><p>${models[k][1]}</p>
+    <p>Ridge coefficient · ${f.weights[k].toFixed(4)}<br>Weighted contribution · ${fmt(f.weights[k]*v)} m³/s</p></details>`).join('')}
    </div></section>
    <div class="ridge"><div><div class="label">04 / Ridge regression</div>
    <h2>${fmt(f.discharge)} <small>m³/s</small></h2></div>
-   <div><p>The stack uses learned coefficients and an intercept. The bars show discharge estimates, not weights. Two separate models estimate the lower and upper quantiles.</p>
+   <div><p>Multiply each estimate by its coefficient, add those contributions and apply the intercept of ${fmt(f.intercept)} m³/s. The bars show discharge estimates. Two separate models estimate the lower and upper quantiles.</p>
    <p>The original training code is missing. Treat the reconstructed stack and its interval as research outputs.</p>
    <a href="/forecast.html">Explore the range →</a></div></div>`
 })

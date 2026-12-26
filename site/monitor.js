@@ -12,7 +12,7 @@ connect((d,out)=>{
   out.innerHTML='<div class="atlas"><section><div class="map"><canvas id="flat" width="2000" height="1202" aria-label="Relief of Nepal with selected model points"></canvas><div id="gl"></div></div>'+
   '<div class="tools"><button id="depth" aria-pressed="false">3D terrain</button><button id="closer" aria-label="Zoom in">＋</button><button id="far" aria-label="Zoom out">−</button><button id="reset">Reset</button><small id="hint">Select a point below or on the map.</small></div>'+
   '<small>Mapzen elevation · Natural Earth major rivers · Model inputs may fall off the generalized channels. Points are grid requests, not gauges.</small></section>'+
-  '<aside><div class="label">Model locations</div><div id="locations"></div><div id="siteinfo"></div></aside></div><div class="weather"></div>'
+  '<aside><div class="label">Model locations</div><div id="locations"></div><div id="siteinfo"></div></aside></div><div class="weather"></div><section class="network"></section>'
   const c=$('#flat'), ctx=c.getContext('2d')
   const positions=sites.map(xy)
   const base=document.createElement('canvas')
@@ -79,5 +79,16 @@ connect((d,out)=>{
   }
   dispose=()=>scene?.dispose()
   const m=d.observations
+  const upstream=sites.slice(1)
+  $('.network').innerHTML=`<div><div class="label">Upstream inputs</div><h3>What reaches the model?</h3>
+    <p>Combined upstream discharge changed by ${fmt(d.anomalies.upstream_change)} m³/s over the last day. The model compares this with earlier flows to capture delayed changes.</p>
+    <a href="/forecast.html">Read the next-day estimate →</a></div>
+    <div class="links"><div>${upstream.map((s,i)=>`<button>${label(s.name)}<br><strong>${fmt(m[s.field])} m³/s</strong></button>`).join('')}</div>
+    <svg viewBox="0 0 600 110" aria-hidden="true">${upstream.map((s,i)=>`<path d="M${600*(i+.5)/upstream.length} 0 Q${600*(i+.5)/upstream.length} 55 300 90 V110"/>`).join('')}</svg>
+    <b>${label(sites[0].name)} · ${fmt(m.q_target)} m³/s</b>
+    <small>Input diagram · Lines show model relationships, not mapped channels or travel times.</small></div>`
+  document.querySelectorAll('.links button').forEach((button,i)=>button.onclick=()=>{
+    zoom=3;choose(i+1);c.scrollIntoView({block:'center'})
+  })
   $('.weather').innerHTML=[['Valley rain',m.valley_rain_sum,'mm'],['Glacier snowfall',m.glacier_snowfall_sum,'cm'],['Surface soil water',m.soil,'m³/m³'],['Glacier melt index',d.forecast.melt_index,'proxy']].map(([k,v,u])=>'<div>'+k+'<h3>'+fmt(v)+' <small>'+u+'</small></h3></div>').join('')
 })

@@ -157,3 +157,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
  .plot svg{font-size:22px}
  .guidance p{font-size:17px}
 }
+
+.network{display:grid;grid-template-columns:2fr 3fr;gap:5vw;margin-top:60px}
+.links{text-align:center}
+.links div{display:flex}
+.links button{flex:1;line-height:1.6;font-size:clamp(12px,1.1vw,18px);padding:10px 3px;border:0}
+.links button:hover{text-decoration:underline}
+.links svg{display:block;fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:7 5;animation:transfer 2s linear infinite}
+.links b,.links small{display:block;margin:14px auto}
+@keyframes transfer{to{stroke-dashoffset:-36}}
+@media(max-width:900px){.network{grid-template-columns:1fr}.links button{overflow-wrap:anywhere}}

@@ -52,6 +52,8 @@ def evaluate(b, raw):
     frame = hydro.engineer(b, raw)
     today = frame.iloc[-1]
     q, lo, hi, members = stack.predict(b, frame)
+    ridge = b["meta_ridge"]
+    weights = {k: float(v) for k, v in zip(b["model_order"], ridge.coef_.reshape(-1), strict=True)}
     limits = b["thresholds"]
     watch, danger = limits["warning_m3s"], limits["danger_m3s"]
     level = "danger" if q[-1] >= danger else "watch" if q[-1] >= watch else "below watch"
@@ -63,6 +65,7 @@ def evaluate(b, raw):
         sites=[dict(name=p["name"], lat=p["lat"], lon=p["lon"], field=k)
                for k, p in sites.items()],
         forecast=dict(discharge=q[-1], persistence=today.q_target,
+                      weights=weights, intercept=float(ridge.intercept_),
                       members={k: float(v[-1]) for k, v in members.items()},
                       feature_count=len(frame.columns), melt_index=today.glacier_melt_index,
                       saturation=today.soil_sat_pct, change=today.q_target_vel,

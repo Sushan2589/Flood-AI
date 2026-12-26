@@ -30,6 +30,10 @@ class Routes(TestCase):
             self.assertTrue(self.client.get(url+"/health").json()["loaded"])
             with mock.patch.object(api.hydro, "collect", side_effect=lambda b, day: sample(b)) as get:
                 result = self.client.get(url).json()
+                forecast = result["forecast"]
+                combined = forecast["intercept"] + sum(
+                    forecast["weights"][k]*v for k, v in forecast["members"].items())
+                self.assertAlmostEqual(combined, forecast["discharge"], places=3)
                 self.assertFalse(result["warnings"]["delivery"])
                 self.assertIsNone(result["risk"]["probability"])
                 for section in api.Section:

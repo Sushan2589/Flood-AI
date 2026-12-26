@@ -23,6 +23,8 @@ def exercise(browser, width):
             page.keyboard.press("Escape")
             assert not page.locator("nav").is_visible()
         if route == "monitor":
+            page.locator(".links button").first.click()
+            assert page.locator("#locations button").nth(1).get_attribute("aria-pressed") == "true"
             page.locator("#closer").click()
             page.locator("#locations button").nth(1).click()
             page.locator("#basin").select_option("koshi")
@@ -38,7 +40,8 @@ def exercise(browser, width):
         if route == "intelligence":
             assert page.locator("details").count() == 6
             page.locator("summary").last.click()
-            assert page.locator("details").last.locator("p").is_visible()
+            assert page.locator("details").last.locator("p").first.is_visible()
+            assert page.get_by_text("Weighted contribution", exact=False).last.is_visible()
         if route == "warnings":
             assert "Delivery disabled" in page.locator("main").inner_text()
     page.route("**/api/*", lambda route: route.fulfill(status=503, json={"detail": "Test failure"}))
