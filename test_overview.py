@@ -29,3 +29,12 @@ class OverviewTests(unittest.TestCase):
             with self.subTest(page=slug):
                 app.switch_page(f"pages/{slug}.py").run()
                 self.assertFalse(app.exception)
+
+    def test_station_selection(self):
+        app = AppTest.from_file("app.py", default_timeout=60).run()
+        app.switch_page("pages/river_map.py").run()
+        app.selectbox[0].select("Busti").run()
+        self.assertEqual(app.metric[0].value, "465 m³/s")
+        app.radio[0].set_value("Terrain illustration").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.subheader[0].value, "Busti")

@@ -30,10 +30,10 @@ def forecast():
     st.caption("These fictional thresholds and values are for interface testing only.")
 
 
-def header(name):
+def header(name, location="Singati"):
     title, refresh = st.columns([4, 1], vertical_alignment="center")
     title.html(f"""<div id="overview">{name} <span>Demo data</span></div>
-    <div class="location">Tamakoshi Basin, Nepal · Singati · {NOW:%d %b %Y, %H:%M} NPT</div>""")
+    <div class="location">Tamakoshi Basin, Nepal · {location} · {NOW:%d %b %Y, %H:%M} NPT</div>""")
     if refresh.button("Refresh", icon=":material/refresh:", width="stretch"):
         st.toast("Demo reloaded · Same fixed sample data")
 

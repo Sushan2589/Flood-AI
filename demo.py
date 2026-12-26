@@ -15,3 +15,11 @@ STATIONS = [
     ("Singati", FLOWS[-1], "Rising", "Watch", 643, 519),
     ("Busti", 465, "Steady", "Normal", 783, 828),
 ]
+
+
+# DHM site coordinates only. All measurements in STATIONS are fictional.
+SITES = {
+    "Gongar": (27.820186, 86.226, "Gongar/Jagat · River station", "hms-Single/120"),
+    "Singati": (27.756831, 86.193569, "Singati · Rainfall station", "rainfallSingle/114"),
+    "Busti": (27.6361, 86.0846, "Busti · River station", "hms-Single/106"),
+}

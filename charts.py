@@ -56,3 +56,35 @@ def basin():
     fig.update_layout(height=300, margin=dict(l=0, r=0, t=0, b=0),
                       showlegend=False, dragmode="pan")
     return fig
+
+
+def station_map(selected, dark=False, labels=True):
+    """Offline longitude/latitude plot, scaled for the basin's central latitude."""
+    from math import cos, radians
+    from demo import SITES
+
+    ink = "#edf4ff" if dark else "#193454"
+    grid = "rgba(127,150,177,.25)"
+    fig = go.Figure()
+    for name, flow, _, status, *_ in STATIONS:
+        lat, lon, *_ = SITES[name]
+        focus = name == selected
+        fig.add_scatter(
+            x=[lon], y=[lat], name=name, customdata=[name],
+            mode="markers+text" if labels else "markers",
+            text=[name], textposition="top center",
+            marker=dict(size=22 if focus else 15,
+                        color="#f9aa22" if status == "Watch" else "#0aa794",
+                        line=dict(width=3 if focus else 1, color=ink)),
+            hovertemplate=f"{name} · {status}<br>{flow} m³/s (demo)<extra></extra>",
+        )
+    fig.update_layout(
+        height=460, margin=dict(l=72, t=18, b=62, r=24), font_color=ink,
+        showlegend=False, dragmode="pan", uirevision="sites",
+        plot_bgcolor="rgba(65,155,208,.08)", paper_bgcolor="rgba(0,0,0,0)",
+    )
+    fig.update_xaxes(title="Longitude °E", range=[86.035, 86.275], gridcolor=grid,
+                     tickformat=".2f", nticks=5)
+    fig.update_yaxes(title="Latitude °N", range=[27.59, 27.88], gridcolor=grid,
+                     scaleanchor="x", scaleratio=1/cos(radians(27.75)), tickformat=".2f")
+    return fig
