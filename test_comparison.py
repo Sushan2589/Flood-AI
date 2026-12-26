@@ -21,3 +21,15 @@ class ComparisonTests(unittest.TestCase):
         self.assertAlmostEqual(table.loc["ExtraTrees", "MAE"], .144064, places=5)
         self.assertEqual(detection(data).loc["Reference"].tolist(), [19, 9, 16])
         self.assertTrue(performance(data.head(1))["High-flow MAE"].isna().all())
+
+    @unittest.skipUnless((ROOT/"holdout.csv").exists(), "Local holdout unavailable")
+    def test_filters(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file("pages/intelligence.py", default_timeout=45).run()
+        self.assertFalse(app.exception)
+        app.selectbox[0].select("2024")
+        app.selectbox[1].select("LightGBM").run()
+        self.assertEqual(app.metric[0].value, "0.155")
+        app.radio[0].set_value("High-flow detection").run()
+        self.assertFalse(app.exception)
+        self.assertIn("366", app.subheader[0].value)

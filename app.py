@@ -18,6 +18,7 @@ routes = [
         ("river_map", "River map", "map"),
         ("forecast", "Forecast", "show_chart"),
         ("history", "History", "history"),
+        ("intelligence", "Model Intelligence", "analytics"),
         ("simulator", "Simulator", "science"),
         ("alerts", "Alerts", "notifications"),
     ]
@@ -39,7 +40,9 @@ with st.sidebar:
     st.caption("Choose light or dark under ⋮ → Settings.")
     demo_mode = st.toggle("Use demo data", key="demo_mode")
     connected = page.title in ("Overview", "Forecast", "History", "River map")
-    if not connected:
+    if page.title == "Model Intelligence":
+        st.caption("Local research results · No alerts")
+    elif not connected:
         st.caption("This page uses isolated demo data.")
 
 snapshot = None
@@ -57,4 +60,5 @@ if snapshot:
         live.outlook(snapshot, detailed=page.title == "Forecast")
 else:
     page.run()
-    st.caption("Fictional readings and alerts · No live warnings")
+    if page.title != "Model Intelligence":
+        st.caption("Fictional readings and alerts · No live warnings")
