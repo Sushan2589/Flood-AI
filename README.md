@@ -1,32 +1,31 @@
 # Flood AI
 
-Flood AI is a proposed flood forecasting and early warning tool for communities and municipal teams in Nepal. The initial focus is the Tamakoshi basin, with Koshi and Karnali as potential future coverage areas.
+A Streamlit dashboard for exploring daily river discharge in Nepal’s Tamakoshi basin. Built for ForgeHacks December 2026. **Research prototype only. Never use it to issue warnings.**
 
-## The problem
+[Hackathon walkthrough](DEVPOST.md) · [Deployment](DEPLOYMENT.md) · [Model comparison](BENCHMARK.md)
 
-A river gauge shows current conditions. People downstream also need to know how quickly the river is rising, whether it could cross a danger threshold, and how recent the observations are. Scattered readings and late warnings leave less time to prepare.
+![Overview showing modeled discharge and the three basin sites](docs/overview.png)
 
-## Proposed solution
+## Why compare forecasts?
 
-Combine river discharge and weather observations to estimate flow 24 hours ahead. A stacked ensemble would use recent changes in flow, upstream travel times and basin conditions to forecast discharge. The dashboard would show the estimate alongside an uncertainty range, flood probability and local warning thresholds.
+A lower average error can hide missed high-flow days. Flood AI lets municipal teams explore conditions at Gongar, Singati and Busti, compare models with yesterday’s flow, and rehearse a hypothetical alert without sending it.
 
-## Planned features
+## Architecture
 
-- **Basin overview** with a map, current risk level, observation time and clear labels for live, stale or fallback data.
-- **Forecast and history** with observed and predicted flow on the same chart, including uncertainty bounds and threshold crossings.
-- **Early warnings** with text and color for Normal, Watch and Alert levels, plus duplicate suppression for municipal email notifications.
-- **Surge investigation** to assess whether sudden upstream changes can signal hazards even when local rainfall is low.
+```mermaid
+flowchart LR
+    A[Open-Meteo Flood and Weather] --> B[Source validation and cache]
+    C[Fictional fallback] --> D[Streamlit and Plotly]
+    B --> D
+    E[Seven completed UTC days] --> F[Singati feature adapters]
+    F --> G[Private reference and candidate models]
+    G --> H[Model Intelligence]
+    I[Historical holdout] --> H
+    H --> D
+    J[Scenario inputs] --> K[Simulator and alert preview]
+```
 
-## Intended technology stack
-
-| Area | Tools and approach |
-| --- | --- |
-| Interface | Python, Streamlit, Plotly charts and PyDeck maps |
-| Data | Open-Meteo Flood and Weather APIs, pandas and NumPy |
-| Forecasting | scikit-learn, XGBoost, LightGBM and CatBoost, with joblib for model storage |
-| Notifications | Python SMTP email with credentials supplied at runtime |
-
-Nepal's Department of Hydrology and Meteorology and the Copernicus Climate Data Store are additional data sources to evaluate.
+Python, NumPy and pandas handle the data. The model runtime uses scikit-learn, LightGBM, CatBoost, XGBoost and joblib.
 
 ## Development status
 
@@ -56,13 +55,6 @@ No API keys are required. Run the offline checks with `.\.venv\Scripts\python -m
 
 
 ## Optional local ensemble
-
-Install the extra dependencies in the existing environment and restart Streamlit.
-
-```powershell
-.\.venv\Scripts\python -m pip install -r requirements-model.txt
-.\.venv\Scripts\python -m streamlit run app.py
-```
 
 Open **Forecast**, select **Singati** with demo mode off, and choose **Run experimental model**. The app reads the original local bundle from `Reference Project/tamakoshi_ultimate_model.joblib` or the same trusted file under `models/`. The bundle is excluded from Git. A clean checkout without it can still run the standard dashboard. Never load untrusted joblib files.
 
