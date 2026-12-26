@@ -1,9 +1,14 @@
-[theme]
-base = "light"
+[theme.light]
 primaryColor = "#145af5"
 backgroundColor = "#f1f6fe"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#101932"
+
+[theme.dark]
+primaryColor = "#77b5ff"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#162033"
+textColor = "#f1f5f9"
 
 [theme.sidebar]
 backgroundColor = "#091632"
@@ -11,7 +16,7 @@ textColor = "#ffffff"
 secondaryBackgroundColor = "#192a49"
 
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
 showSidebarNavigation = false
 
 [browser]

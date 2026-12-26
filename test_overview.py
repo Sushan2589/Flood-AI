@@ -22,3 +22,10 @@ class OverviewTests(unittest.TestCase):
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertIn("Demo reloaded", app.toast[0].value)
+
+    def test_pages(self):
+        app = AppTest.from_file("app.py", default_timeout=60).run()
+        for slug in ("river_map", "forecast", "history", "simulator", "alerts"):
+            with self.subTest(page=slug):
+                app.switch_page(f"pages/{slug}.py").run()
+                self.assertFalse(app.exception)

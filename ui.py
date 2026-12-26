@@ -4,6 +4,7 @@ import re
 
 import streamlit as st
 
+from charts import hydrograph
 from demo import (DANGER, EVENTS, FLOWS, FORECAST, HIGH, LOW, NOW,
                   PROBABILITY, RAIN, STATIONS, TOMORROW, WATCH)
 
@@ -66,3 +67,14 @@ def recent_alerts():
         for time, icon, message in EVENTS
     )
     st.html(f'<section class="panel"><h2 id="alerts">Recent alerts</h2>{events}</section>')
+
+
+def discharge():
+    figure = hydrograph()
+    if st.context.theme.type == "dark":
+        figure.update_layout(template="plotly_dark", font_color="#edf4ff")
+        figure.update_traces(line_color="#79baff", selector=dict(name="Observed"))
+        for annotation, color in zip(figure.layout.annotations, ["#ffca66", "#ff8787"]):
+            annotation.font.color = color
+    figure.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(figure, theme=None, config={"displaylogo": False})

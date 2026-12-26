@@ -1,21 +1,20 @@
 [data-testid="stMainBlockContainer"] {padding:3rem 2% 2rem}
 [data-testid="stSidebar"] {min-width:235px;max-width:250px}
-.brand {font-weight:850;font-size:40px;text-align:center;line-height:1;margin-bottom:34px}
-nav small {letter-spacing:2px;color:#bbcae4;font-size:12px}
-nav a[href] {display:flex;gap:14px;align-items:center;color:white;text-decoration:none;padding:12px;margin:7px 0;border-radius:8px;font-size:17px}
-nav a:first-of-type,nav a:hover {background:#145af5}
+.brand {font-weight:850;font-size:40px;text-align:center;line-height:1;margin-bottom:12px}
+[data-testid="stSidebar"] a[aria-current="page"] {background:#145af5;color:white}
+.warning {color:#412900}
 #overview {font-size:clamp(32px,3vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.2}
 #overview span,h2 small {font-size:14px;font-weight:500;background:#145af5;color:white;padding:4px 10px;border-radius:7px;vertical-align:middle;letter-spacing:0}
 .location {margin-top:6px}
 .st-key-watch {background:#fff7e3;border:1px solid #eda932;border-radius:10px;padding:8px 14px}
 .warning b {font-size:19px;margin-right:16px;color:#874100}
 .metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.metrics>div,.st-key-flow,.st-key-map,.panel {background:white;border:1px solid #becadc;border-radius:12px;padding:14px;min-width:0}
+.metrics>div,.st-key-flow,.st-key-map,.panel {background:var(--card-bg);border:1px solid #8696ac77;border-radius:12px;padding:14px;min-width:0}
 .metrics>div {font-size:16px;font-weight:600}
 .metrics strong {display:block;font-size:clamp(28px,2.6vw,42px);font-weight:800;white-space:nowrap}
 .metrics em {font-size:.53em;font-style:normal}
-.metrics span {font-size:14px;font-weight:400;color:#40516b}
-.metrics b {color:#145af5}
+.metrics span {font-size:14px;font-weight:400;color:inherit}
+.metrics b {color:var(--accent)}
 .metrics i {color:#00a199;font-size:0.9vw;font-style:normal;letter-spacing:1px}
 .metrics i,.metrics img {float:right;margin-top:8px}
 .meter {margin:7px 0;height:10px;border-radius:9px;background:linear-gradient(to right,#ffa600 var(--risk),#dbe4f1 var(--risk))}
@@ -24,7 +23,7 @@ h2 small {float:right;color:#455875;background:#eef4fa;font-size:12px}
 .panel {min-height:208px;overflow:auto}
 .panel table {width:100%;font-size:14px;margin-top:10px;border-collapse:collapse}
 .panel td,.panel th {padding:5px;border:none;border-bottom:1px solid #d5dfec;text-align:left}
-.panel th {background:#eaf0f9}
+.panel th {background:#839bc322}
 .Normal,.Watch {background:#d5f6db;color:#116133;padding:2px 8px;border-radius:6px;font-weight:600}
 .Watch {background:#ffe3a1;color:#754300}
 .event {border:1px solid #cdd7e6;border-radius:8px;margin-top:14px;padding:13px;font-weight:600}
