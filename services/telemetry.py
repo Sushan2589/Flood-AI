@@ -7,7 +7,7 @@ from http.client import HTTPException
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from demo import SITES
+from services.basins import SITES
 
 FLOOD = "https://flood-api.open-meteo.com/v1/flood"
 WEATHER = "https://api.open-meteo.com/v1/forecast"

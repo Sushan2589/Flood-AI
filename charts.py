@@ -67,7 +67,7 @@ def basin(rows=STATIONS):
 def station_map(selected, dark=False, labels=True, rows=STATIONS):
     """Offline longitude/latitude plot, scaled for the basin's central latitude."""
     from math import cos, radians
-    from demo import SITES
+    from services.basins import SITES
 
     ink = "#edf4ff" if dark else "#193454"
     grid = "rgba(127,150,177,.25)"

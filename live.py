@@ -6,7 +6,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from charts import basin, station_map
-from demo import SITES, STATIONS
+from demo import STATIONS
+from services.basins import SITES
 from services import telemetry
 
 ATTRIBUTION = ("[Open-Meteo](https://open-meteo.com/) · "

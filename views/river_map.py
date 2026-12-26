@@ -2,7 +2,8 @@
 import streamlit as st
 
 from charts import basin, station_map
-from demo import SITES, STATIONS
+from demo import STATIONS
+from services.basins import SITES
 from ui import header, station_table
 
 header("River map", "Dolakha")
