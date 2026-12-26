@@ -47,3 +47,11 @@ of Singati. Replace these with independently sourced station series. Resample
 the UI for daily inputs rather than treating daily data as six-hour measurements.
 Keep station metadata, event times, thresholds, scenarios and the snapshot aligned.
 Run `python -m unittest` inside the virtual environment after updating fixtures.
+
+## National network
+
+The national view requests daily discharge separately from Tamakoshi weather. Locations use [DHM station records](https://dhm.gov.np/hydrology/realtime-stream). The eight site markers represent station coordinates. The discharge estimates represent nearby grid cells.
+
+The nearest cells at Chatara, Chisapani, Devghat and Khokana returned much smaller flows than adjacent channels. We inspected a 3×3 neighborhood at 0.05° spacing over eight days in December 2026 and fixed provisional nearby cells in services/national.py for these four locations. Kusum and the three original locations retain direct coordinate queries. Cells never change based on current discharge. Larger flow alone cannot confirm river identity. Verify drainage area and gauge agreement before operational interpretation.
+
+Missing site data stays unavailable. A whole request failure switches the entire national view to labeled fictional values. No new river uses local AI, site warning levels or Singati weather.
