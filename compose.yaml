@@ -1,0 +1,8 @@
+services:
+  flood:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./models:/app/models:ro
+    restart: on-failure:3

@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!*.py
+test*.py
+!assets/
+!assets/*.png
+!assets/*.css
+!services/
+!services/*.py
+!views/
+!views/*.py
+!.streamlit/
+!.streamlit/config.toml
+.streamlit/secrets*
+**/__pycache__/
+**/*.pyc
