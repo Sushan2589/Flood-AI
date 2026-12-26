@@ -1,6 +1,6 @@
 (function (F) {
   function start() {
-    F.buildLandscape(F.$('#landscape'));
+    F.initPetals(F.$('#petals'));
     F.initWater(); F.initThreat(); F.initMap(); F.initForecast(); F.initPipeline();
     F.layoutRiver(); F.initScroll();
     // Layout shifts (fonts, images, resizes of content) move chapters, so re-trace the river.

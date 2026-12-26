@@ -52,19 +52,46 @@
 <div id="top"></div>
 
 <!-- HERO -->
-<section class="hero" id="hero" data-bg="#0d2a3a" data-fg="#f6f9fb" data-nav="#fff" aria-label="Introduction">
-  <svg class="landscape" id="landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section class="hero" id="hero" data-bg="#f3efe6" data-fg="#16140f" data-nav="#16140f" aria-label="Introduction">
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="hero-photo" id="heroPhoto" role="img" aria-label="Photograph of the Himalayan peaks Tawoche and Cholatse above the Khumbu valley, Nepal">
+    <img src="img/pheriche.jpg" alt="" decoding="async" fetchpriority="high">
+  </div>
+  <div class="hero-mist" aria-hidden="true"></div>
+  <svg class="hero-branch" viewBox="0 0 640 440" aria-hidden="true">
+    <g fill="none" stroke="#1b1612" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M660 40C560 70 500 60 430 100S300 150 250 130" stroke-width="13"/>
+      <path d="M430 100C400 150 340 190 300 260S250 330 190 340" stroke-width="7"/>
+      <path d="M520 62C560 120 540 170 570 230" stroke-width="6"/>
+      <path d="M300 150C250 110 190 120 140 80" stroke-width="4"/>
+      <path d="M355 177C420 200 450 250 440 310" stroke-width="4"/>
+      <path d="M250 130C210 160 170 150 120 175" stroke-width="3"/>
+      <path d="M300 260C340 300 330 350 300 400" stroke-width="3"/>
+      <path d="M570 230C540 260 500 270 480 300" stroke-width="2.5"/>
+    </g>
+    <g class="branch-blooms">
+      <use href="#rhodo" x="95" y="55" width="76" height="76"/>
+      <use href="#rhodo" x="195" y="285" width="92" height="92"/>
+      <use href="#rhodo" x="120" y="150" width="58" height="58"/>
+      <use href="#rhodo" x="405" y="268" width="70" height="70"/>
+      <use href="#rhodo" x="520" y="170" width="84" height="84"/>
+      <use href="#rhodo" x="270" y="355" width="52" height="52"/>
+      <use href="#rhodo" x="440" y="40" width="64" height="64"/>
+    </g>
+  </svg>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <div class="hero-rule top" aria-hidden="true"><span>Flood AI / Nepal river systems</span><span>Forecast journal</span></div>
   <div class="hero-copy wrap">
-    <p class="eyebrow reveal in"><b>Nepal</b> Himalayan river systems · Flood forecasting research</p>
-    <h1 class="reveal in" style="--d:.15s">Every river<br>begins as <em>snow.</em></h1>
+    <h1 class="reveal in"><span class="h1-sans">Every river<br>begins as</span> <em>snow.</em></h1>
+    <p class="hero-sub reveal in" style="--d:.2s">Every drop, a warning.</p>
     <p class="lead reveal in" style="--d:.35s">Follow the water from the glaciers of the high Himalaya to the villages in the valley below — and see how Flood&nbsp;AI learns to notice trouble days before it arrives.</p>
     <div class="cta reveal in" style="--d:.55s">
       <a class="btn solid" href="#journey">Begin the journey ↓</a>
       <a class="btn" href="warning.html">Go straight to early warning</a>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"><span></span>scroll</div>
+  <div class="hero-rule bottom"><span>Tamakoshi · Koshi · Karnali</span><span class="credit">Photo: Faj2323, <a href="https://commons.wikimedia.org/wiki/File:120408_Pheriche_Pano_4k.jpg">CC BY-SA 4.0</a></span></div>
 </section>
 
 <div id="journey-start"></div>
@@ -227,7 +254,7 @@
 <script src="data/nepal.js"></script>
 <script src="js/util.js"></script>
 <script src="data/mock.js"></script>
-<script src="js/landscape.js"></script>
+<script src="js/petals.js"></script>
 <script src="js/river.js"></script>
 <script src="js/scroll.js"></script>
 <script src="js/water.js"></script>
