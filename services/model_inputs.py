@@ -41,7 +41,12 @@ def history(today, count=7, get=request):
     if not 7 <= count <= 92:
         raise ValueError("Expected 7–92 daily rows")
     days = [today-timedelta(days=n) for n in range(count, 0, -1)]
-    common = dict(past_days=count, forecast_days=1, timezone="GMT")
+    return collect(days, dict(past_days=count, forecast_days=1, timezone="GMT"), get)
+
+
+def collect(days, common, get):
+    """Normalize live and archived daily series using the same checks."""
+
     lat, lon = zip(*POINTS.values())
     rivers = get(FLOOD, dict(common, latitude=",".join(map(str, lat)),
                              longitude=",".join(map(str, lon)), daily="river_discharge"))
