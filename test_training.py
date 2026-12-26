@@ -47,3 +47,12 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(str(dates[val][0]), "2020-01-01")
         self.assertEqual(str(dates[val][-1]), "2022-12-30")
         self.assertEqual(str(dates[test][0]), "2023-01-01")
+
+    def test_metrics(self):
+        import numpy as np
+        from benchmark import flag_stats, flow_stats, paired_interval
+        observed = np.array([False, True, True])
+        flags = np.array([True, False, True])
+        self.assertEqual(flag_stats(observed, flags), dict(hits=1, missed=1, false_flags=1))
+        self.assertEqual(flow_stats(np.array([1., 7.]), np.array([2., 4.]))["mae"], 2)
+        self.assertEqual(paired_interval(np.zeros(30)), [0., 0.])
