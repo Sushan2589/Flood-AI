@@ -32,3 +32,14 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual(app.metric[2].value, f"{demo.RAIN} mm")
         for name, flow, *_ in demo.STATIONS:
             self.assertEqual(demo.history(name, 144)[-1][1], flow)
+
+    def test_scenarios(self):
+        app = open_page("simulator")
+        app.selectbox[0].select("Below watch").run()
+        self.assertIn("Normal", app.subheader[-1].value)
+        app.slider[0].set_value(60).run()
+        self.assertIn("Alert", app.subheader[-1].value)
+        app.button[-1].click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.slider[0].value, 18)
+        self.assertEqual(demo.PROBABILITY, 42)

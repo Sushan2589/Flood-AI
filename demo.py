@@ -50,3 +50,13 @@ def history(site, hours):
     start = NOW - timedelta(hours=hours)
     return [(stamp, flow, rain) for stamp, flow, rain in
             zip(DATES, HISTORY[site], RAIN_SERIES, strict=True) if start < stamp <= NOW]
+
+
+# Explicit hypothetical inputs, not learned relationships.
+SCENARIOS = {
+    "Baseline": (FORECAST, PROBABILITY),
+    "Below watch": (390, 18),
+    "Upstream surge": (545, 72),
+    "High probability": (430, 65),
+    "Custom": (FORECAST, PROBABILITY),
+}
