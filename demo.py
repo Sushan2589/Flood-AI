@@ -23,3 +23,15 @@ SITES = {
     "Singati": (27.756831, 86.193569, "Singati · Rainfall station", "rainfallSingle/114"),
     "Busti": (27.6361, 86.0846, "Busti · River station", "hms-Single/106"),
 }
+
+
+SOIL = 32  # Fictional soil moisture (%)
+WATCH_PROB, ALERT_PROB = 35, 60
+
+
+def level(flow, probability=0):
+    if flow >= DANGER or probability >= ALERT_PROB:
+        return "Alert"
+    if flow >= WATCH or probability >= WATCH_PROB:
+        return "Watch"
+    return "Normal"
