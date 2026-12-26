@@ -71,3 +71,6 @@ checkpoints/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Public Natural Earth outline
+!/assets/nepal.json
