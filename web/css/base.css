@@ -1,0 +1,71 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-body); line-height: 1.6;
+  background: var(--bg); color: var(--fg);
+  transition: background-color 1.1s var(--ease), color 1.1s var(--ease);
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--snow); color: var(--ink); padding: .6rem 1rem; border-radius: 6px; }
+.skip:focus { top: 1rem; }
+
+/* Navigation */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center;
+  justify-content: space-between; padding: 1rem var(--gutter); gap: 1rem;
+  color: var(--navfg, #fff); mix-blend-mode: normal; transition: color .6s, background .6s;
+}
+.nav.solid { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(8px); color: var(--fg); }
+.brand { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: .02em; text-decoration: none; display: flex; gap: .55rem; align-items: center; }
+.brand svg { width: 1.7rem; height: 1.7rem; }
+.nav ul { display: flex; gap: clamp(.8rem, 2.2vw, 2rem); list-style: none; margin: 0; padding: 0; }
+.nav li a { text-decoration: none; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem 0; border-bottom: 1px solid transparent; }
+.nav li a:hover, .nav li a[aria-current] { border-color: currentColor; }
+.nav .warn-link { background: var(--rhodo); color: #fff; padding: .45rem .9rem; border-radius: 999px; border: 0; }
+@media (max-width: 760px) { .nav li:not(:last-child) { display: none; } }
+
+/* Layout */
+section { position: relative; padding: clamp(5rem, 14vh, 11rem) var(--gutter); }
+.wrap { max-width: 1240px; margin: 0 auto; position: relative; z-index: 2; }
+.eyebrow { font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); display: flex; gap: .8rem; align-items: center; margin-bottom: 1.4rem; }
+.eyebrow b { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; letter-spacing: 0; color: var(--rhodo); }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -.015em; margin: 0 0 1.6rem; max-width: 16ch; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin: 0 0 .5rem; }
+.lead { font-size: var(--fs-lead); max-width: 46ch; }
+.muted { color: var(--muted); }
+.mock-tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; border: 1px dashed currentColor; padding: .2rem .6rem; border-radius: 999px; opacity: .85; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; text-decoration: none; transition: background .3s, color .3s, transform .3s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn.solid { background: var(--rhodo); border-color: var(--rhodo); color: #fff; }
+
+/* Global river */
+#river { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+#river .bed { fill: none; stroke: var(--river); stroke-opacity: .18; stroke-linecap: round; }
+#river .flow { fill: none; stroke: var(--river); stroke-linecap: round; }
+#river .shine { fill: none; stroke: #fff; stroke-opacity: .55; stroke-linecap: round; stroke-dasharray: 2 26; animation: shine 3s linear infinite; }
+@keyframes shine { to { stroke-dashoffset: -56; } }
+
+/* Rhododendron ornaments */
+.bloom { position: absolute; width: var(--s, 120px); height: var(--s, 120px); pointer-events: none; z-index: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+.bloom svg { width: 100%; height: 100%; animation: sway 7s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+
+footer { padding: 4rem var(--gutter) 3rem; font-size: .9rem; position: relative; z-index: 2; }
+footer p { max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  .reveal { opacity: 1; transform: none; }
+}

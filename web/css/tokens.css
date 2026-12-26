@@ -1,0 +1,33 @@
+/* Flood AI — Himalayan design tokens */
+:root {
+  --snow: #f6f9fb;
+  --ice: #dcecf3;
+  --glacier: #a9cfe0;
+  --glacier-deep: #2f6f93;
+  --river: #4fa3c7;
+  --forest: #1f4a3a;
+  --forest-deep: #0d231c;
+  --moss: #5f8a63;
+  --earth: #8a7a62;
+  --stone: #d9d2c3;
+  --night: #0b1c24;
+  --rhodo: #c2264b;
+  --rhodo-soft: #e8869d;
+  --ink: #0e1f24;
+  --amber: #e0a21c;
+  --danger: #b3261e;
+
+  --bg: var(--snow);
+  --fg: var(--ink);
+  --muted: color-mix(in srgb, var(--fg) 62%, transparent);
+  --line: color-mix(in srgb, var(--fg) 18%, transparent);
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-hero: clamp(2.8rem, 8.4vw, 8rem);
+  --fs-h2: clamp(2rem, 5vw, 4.4rem);
+  --fs-lead: clamp(1.1rem, 1.6vw, 1.45rem);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --ease: cubic-bezier(.22, .7, .2, 1);
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood AI — From the Himalayas to the valley</title>
+<meta name="description" content="An immersive journey through Nepal's Himalayan river systems and how Flood AI anticipates floods. Research prototype with clearly labelled mock data.">
+<meta name="theme-color" content="#0d231c">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="petal" cx="50%" cy="85%" r="90%">
+      <stop offset="0" stop-color="#7d0f2d"/><stop offset=".55" stop-color="#c2264b"/><stop offset="1" stop-color="#e8869d"/>
+    </radialGradient>
+    <symbol id="rhodo" viewBox="0 0 100 100">
+      <g fill="#2c5a3f"><ellipse cx="50" cy="86" rx="9" ry="20" transform="rotate(-38 50 50)"/><ellipse cx="50" cy="88" rx="9" ry="21" transform="rotate(42 50 50)"/><ellipse cx="50" cy="90" rx="8" ry="18" transform="rotate(8 50 50)" fill="#1f4a3a"/></g>
+      <g fill="url(#petal)" stroke="#6e0b27" stroke-opacity=".35" stroke-width=".6">
+        <path id="rp" d="M50 50C33 40 31 12 50 8C69 12 67 40 50 50Z"/>
+        <use href="#rp" transform="rotate(72 50 50)"/><use href="#rp" transform="rotate(144 50 50)"/>
+        <use href="#rp" transform="rotate(216 50 50)"/><use href="#rp" transform="rotate(288 50 50)"/>
+      </g>
+      <g fill="#3a0716" opacity=".6"><circle cx="46" cy="30" r="1.4"/><circle cx="53" cy="27" r="1.2"/><circle cx="50" cy="34" r="1.3"/><circle cx="56" cy="33" r="1"/><circle cx="44" cy="36" r="1"/></g>
+      <g stroke="#f5e6c8" stroke-width=".9" fill="#f5e6c8"><path d="M50 50L42 31M50 50L58 31M50 50L50 29M50 50L37 38M50 50L63 38" fill="none"/><circle cx="42" cy="31" r="1.6"/><circle cx="58" cy="31" r="1.6"/><circle cx="50" cy="29" r="1.6"/><circle cx="37" cy="38" r="1.6"/><circle cx="63" cy="38" r="1.6"/></g>
+    </symbol>
+    <linearGradient id="bandfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fa3c7" stop-opacity=".55"/><stop offset="1" stop-color="#4fa3c7" stop-opacity=".12"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Flood AI home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 30 14 11l5 7 5-9 14 21z"/><path fill="none" stroke="#4fa3c7" stroke-width="3" stroke-linecap="round" d="M19 22c8 3-6 6 1 10s-3 5-1 6"/></svg>
+    Flood&nbsp;AI
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#monitoring">Monitoring</a></li>
+      <li><a href="#forecast">Forecast</a></li>
+      <li><a href="#intelligence">Intelligence</a></li>
+      <li><a class="warn-link" href="warning.html">Early warning</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero" id="hero" data-bg="#0d2a3a" data-fg="#f6f9fb" data-nav="#fff" aria-label="Introduction">
+  <svg class="landscape" id="landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-copy wrap">
+    <p class="eyebrow reveal in"><b>Nepal</b> Himalayan river systems · Flood forecasting research</p>
+    <h1 class="reveal in" style="--d:.15s">Every river<br>begins as <em>snow.</em></h1>
+    <p class="lead reveal in" style="--d:.35s">Follow the water from the glaciers of the high Himalaya to the villages in the valley below — and see how Flood&nbsp;AI learns to notice trouble days before it arrives.</p>
+    <div class="cta reveal in" style="--d:.55s">
+      <a class="btn solid" href="#journey">Begin the journey ↓</a>
+      <a class="btn" href="warning.html">Go straight to early warning</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span>scroll</div>
+</section>
+
+<div id="journey-start"></div>
+
+<!-- 01 HIMALAYAS -->
+<section class="chapter" id="journey" data-bg="#e8f1f5" data-fg="#0e1f24" data-nav="#0e1f24" data-river="62">
+  <span class="bloom" style="--s:150px; right:6%; top:10%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow reveal"><b>01</b> The Himalayas</p>
+      <h2 class="reveal">Nepal is a staircase of ice, rock and rain.</h2>
+    </div>
+    <div class="prose reveal" style="--d:.15s">
+      <p class="lead">Within roughly 200&nbsp;km, the land drops from the world's highest summits to the warm lowland plains. Glaciers, snowfields and monsoon clouds feed three great river systems: the <strong>Koshi</strong>, the <strong>Narayani</strong> and the <strong>Karnali</strong>.</p>
+      <p>Each of them gathers water from hundreds of tributaries. Whatever happens on the mountain — a heavy storm, a warm week, a saturated hillside — eventually becomes a question for the people living downstream.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 JOURNEY OF WATER -->
+<section class="scene" id="water" data-scene="water" data-bg="#c6dfeb" data-fg="#0b2a3a" data-nav="#0b2a3a" data-river="35">
+  <div class="sticky">
+    <div class="wrap scene-grid">
+      <div class="scene-text">
+        <p class="eyebrow"><b>02</b> The journey of water</p>
+        <h2>Three sources, one river.</h2>
+        <ol class="steps" id="waterSteps">
+          <li data-step="0"><h3>Rain</h3><p>Monsoon storms stall against the mountain wall and release their water in hours, not weeks.</p></li>
+          <li data-step="1"><h3>Snowmelt</h3><p>Warm days send glacier and snowpack meltwater into streams, steadily raising the baseline.</p></li>
+          <li data-step="2"><h3>Upstream conditions</h3><p>Wet soil can no longer absorb rain. The same storm now becomes far more runoff.</p></li>
+        </ol>
+      </div>
+      <figure class="scene-art" aria-label="Diagram of rain, snowmelt and soil saturation feeding a river">
+        <svg viewBox="0 0 640 460" id="waterArt" role="img" aria-label="Mountain cross-section showing rain falling, snow melting and soil soaking up water before it reaches the river.">
+          <defs>
+            <linearGradient id="wSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfeef5"/><stop offset="1" stop-color="#b9d8e6"/></linearGradient>
+            <linearGradient id="wSnow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe9f1"/></linearGradient>
+          </defs>
+          <rect width="640" height="460" fill="url(#wSky)" rx="18"/>
+          <g class="cloud"><ellipse cx="170" cy="60" rx="80" ry="22" fill="#fff" opacity=".9"/><ellipse cx="215" cy="48" rx="50" ry="22" fill="#fff" opacity=".9"/><ellipse cx="120" cy="52" rx="44" ry="17" fill="#fff" opacity=".9"/></g>
+          <path d="M0 460V300L110 200 190 250 300 110 400 210 470 170 640 300V460Z" fill="#6b7f78"/>
+          <path d="M300 110 262 160 285 152 300 178 322 150 345 160 400 210 360 150Z" fill="url(#wSnow)" class="snowcap"/>
+          <path d="M0 460V345Q120 290 260 330T520 340 640 330V460Z" fill="#2f5a46"/>
+          <path class="soil" d="M0 460V380Q150 350 300 375T640 370V460Z" fill="#3b2f23"/>
+          <path d="M320 460Q300 395 340 340T330 250" fill="none" stroke="#4fa3c7" stroke-width="10" stroke-linecap="round" class="stream"/>
+          <path d="M0 395Q160 360 320 400T640 395" fill="none" stroke="#4fa3c7" stroke-width="12" stroke-linecap="round" class="river-base"/>
+          <g class="rainlayer" stroke="#2f6f93" stroke-width="2" stroke-linecap="round" id="rainLines"></g>
+          <g class="meltlayer" fill="#4fa3c7" id="meltDrops"></g>
+        </svg>
+        <figcaption class="muted">Schematic illustration — not to scale.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THREAT -->
+<section class="chapter dark" id="threat" data-bg="#102a33" data-fg="#eaf3f6" data-nav="#eaf3f6" data-river="70">
+  <span class="bloom" style="--s:110px; left:4%; bottom:8%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>03</b> The growing threat</p>
+    <h2 class="reveal">When the river outgrows its bed.</h2>
+    <div class="threat-grid">
+      <div class="reveal" style="--d:.1s">
+        <p class="lead">Floods in Nepal rarely arrive without warning signs — they build. Rain on saturated slopes, snowmelt on top of monsoon flow, a swollen tributary meeting the main stem.</p>
+        <p>Drag the slider to explore how rising rainfall lifts the river and reaches homes on the floodplain. <span class="mock-tag">Illustrative model</span></p>
+        <label class="slider" for="rain">
+          <span>Rainfall over three days</span>
+          <output id="rainOut">40 mm</output>
+          <input id="rain" type="range" min="0" max="300" step="5" value="40" aria-describedby="threatRead">
+        </label>
+        <p id="threatRead" class="readout" aria-live="polite"></p>
+      </div>
+      <figure class="reveal" style="--d:.25s">
+        <svg viewBox="0 0 640 380" id="threatArt" role="img" aria-label="Valley cross-section showing the river level rising with rainfall and reaching houses"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 MONITORING -->
+<section class="chapter" id="monitoring" data-bg="#efe9dc" data-fg="#1b2a22" data-nav="#1b2a22" data-river="40">
+  <span class="bloom" style="--s:130px; right:3%; top:6%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>04</b> Live monitoring <span class="mock-tag">Mock conditions</span></p>
+    <h2 class="reveal">Three basins, one watchful eye.</h2>
+    <div class="map-grid">
+      <div class="map-card reveal">
+        <svg id="nepalMap" viewBox="0 0 760 450" role="group" aria-label="Schematic map of Nepal with the Tamakoshi, Koshi and Karnali river basins"></svg>
+        <p class="muted small">Outline: Natural Earth (public domain). Station positions: Nepal DHM site records. River courses are schematic.</p>
+      </div>
+      <div class="basin-panel reveal" style="--d:.15s">
+        <div class="tabs" role="tablist" aria-label="Choose a river basin" id="basinTabs"></div>
+        <div id="basinStory" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FORECAST -->
+<section class="chapter dark" id="forecast" data-bg="#0b1c24" data-fg="#e7f1f4" data-nav="#e7f1f4" data-river="55">
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>05</b> The prediction <span class="mock-tag">Mock forecast</span></p>
+    <h2 class="reveal">What the river may do next — and how sure we are.</h2>
+    <div class="fc-grid">
+      <div class="reveal" style="--d:.1s">
+        <div class="tabs" role="tablist" aria-label="Forecast basin" id="fcTabs"></div>
+        <figure class="chart">
+          <svg id="fcChart" viewBox="0 0 800 380" role="img" tabindex="0" aria-describedby="fcSummary"></svg>
+          <figcaption class="muted small">Median discharge (line) with the 10–90% range (band). The dashed line is an illustrative watch threshold. Move across the chart, or use the left and right arrow keys.</figcaption>
+        </figure>
+      </div>
+      <aside class="fc-read reveal" style="--d:.25s" aria-live="polite">
+        <div class="gauge" id="fcGauge"></div>
+        <p id="fcSummary" class="fc-sum"></p>
+        <p class="muted small" id="fcWhy"></p>
+      </aside>
+    </div>
+    <details class="table-alt"><summary>View forecast as a table</summary><div id="fcTable"></div></details>
+  </div>
+</section>
+
+<!-- 06 INTELLIGENCE -->
+<section class="chapter forest" id="intelligence" data-bg="#0f2a22" data-fg="#e8f2ea" data-nav="#e8f2ea" data-river="45">
+  <span class="bloom" style="--s:140px; left:5%; top:7%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>06</b> The intelligence</p>
+    <h2 class="reveal">From a raindrop to a decision.</h2>
+    <p class="lead reveal">Flood&nbsp;AI turns scattered observations into one forecast and an honest statement of uncertainty. Select a stage to see what happens.</p>
+    <div class="pipe reveal" style="--d:.15s">
+      <ol class="pipe-track" id="pipeTrack" aria-label="Flood AI pipeline stages"></ol>
+      <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PROTECTION -->
+<section class="chapter close" id="protection" data-bg="#f6f9fb" data-fg="#0e1f24" data-nav="#0e1f24" data-river="50">
+  <span class="bloom" style="--s:170px; right:8%; top:12%"><svg><use href="#rhodo"/></svg></span>
+  <span class="bloom" style="--s:100px; right:2%; top:34%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow reveal"><b>07</b> The protection</p>
+      <h2 class="reveal">Hours of warning change what a family can save.</h2>
+    </div>
+    <div class="prose reveal" style="--d:.15s">
+      <p class="lead">A forecast only matters when it reaches someone who can act. The early-warning page is built for speed: no animation, large type, plain language, and actions for every risk level.</p>
+      <p><a class="btn solid" href="warning.html">Open the early-warning page →</a></p>
+      <p class="muted small">Research prototype. Flood&nbsp;AI does not issue official warnings. Always follow guidance from Nepal's Department of Hydrology and Meteorology and local authorities.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-bg="#f6f9fb" id="foot">
+  <p><strong>Flood AI</strong> — ForgeHacks 2026 research prototype. All readings, forecasts and warning levels on this site are <strong>mock data</strong> used to demonstrate the experience until the forecasting backend is connected. Landscape and flower art are original SVG illustrations.</p>
+</footer>
+
+<svg id="river" aria-hidden="true"></svg>
+
+<script src="data/nepal.js"></script>
+<script src="js/util.js"></script>
+<script src="data/mock.js"></script>
+<script src="js/landscape.js"></script>
+<script src="js/river.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/water.js"></script>
+<script src="js/threat.js"></script>
+<script src="js/map.js"></script>
+<script src="js/forecast.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

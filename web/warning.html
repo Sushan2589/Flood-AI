@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early warning — Flood AI</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/warning.css">
+</head>
+<body class="warn-page">
+<a class="skip" href="#content">Skip to content</a>
+<div class="mockbar" role="note"><strong>DEMONSTRATION DATA.</strong> This is not a real warning. Flood AI is a research prototype and does not issue official alerts.</div>
+<header class="bar"><a href="index.html">← Flood AI story</a><a href="#contacts">Emergency contacts</a></header>
+
+<main id="content">
+  <h1>Early warning</h1>
+  <p class="sub">Choose a river basin to see the risk level, who is affected and what to do.</p>
+  <div class="choose" role="radiogroup" aria-label="River basin" id="choose"></div>
+
+  <section id="level" class="level" aria-live="polite" aria-labelledby="levelName"></section>
+
+  <section class="block" aria-labelledby="doH"><h2 id="doH">What to do now</h2><ol class="do" id="doList"></ol></section>
+  <section class="block" aria-labelledby="whereH"><h2 id="whereH">Affected locations</h2><ul class="where" id="where"></ul></section>
+  <section class="block" aria-labelledby="fcH"><h2 id="fcH">Forecast</h2><dl class="facts" id="facts"></dl><p><a href="index.html#forecast">See the full forecast and uncertainty →</a></p></section>
+  <section class="block" aria-labelledby="legH"><h2 id="legH">What the levels mean</h2><ul class="legend" id="legend"></ul></section>
+  <section class="block" id="contacts" aria-labelledby="ecH"><h2 id="ecH">Emergency contacts (Nepal)</h2>
+    <ul class="contacts"><li><a href="tel:100">Police <b>100</b></a></li><li><a href="tel:101">Fire <b>101</b></a></li><li><a href="tel:102">Ambulance <b>102</b></a></li><li><a href="tel:1149">Disaster information (NDRRMA) <b>1149</b></a></li></ul>
+    <p class="muted">Numbers are provided for convenience — please confirm them with your local authority.</p>
+  </section>
+  <p class="muted">Official hydrological information is published by Nepal's <a href="https://www.dhm.gov.np/">Department of Hydrology and Meteorology</a>. Follow instructions from local authorities above anything shown here.</p>
+</main>
+
+<script src="js/util.js"></script>
+<script src="data/mock.js"></script>
+<script src="js/warning.js"></script>
+</body>
+</html>
