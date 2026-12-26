@@ -2,7 +2,8 @@ import unittest
 
 from streamlit.testing.v1 import AppTest
 
-from charts import STATIONS, hydrograph
+from charts import hydrograph
+from demo import STATIONS
 
 
 class OverviewTests(unittest.TestCase):

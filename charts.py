@@ -1,43 +1,35 @@
 """Illustrative data for the July 18 demo. No telemetry or inference."""
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 import plotly.graph_objects as go
 from PIL import Image
 
-NOW = datetime(2026, 7, 18, 8)
+from demo import DANGER, DATES, FLOWS, FORECAST, HIGH, LOW, NOW, STATIONS, TOMORROW, WATCH
+
 BLUE = "#155ef5"
 TEAL = "#009e98"
-STATIONS = [
-    ("Gongar", 280, "Rising", "Normal", 595, 182),
-    ("Singati", 420, "Rising", "Watch", 643, 519),
-    ("Busti", 465, "Steady", "Normal", 783, 828),
-]
 
 
 def hydrograph():
-    values = [238, 245, 241, 249, 258, 262, 271, 269, 282, 290, 296, 311,
-              304, 320, 333, 329, 351, 360, 369, 366, 375, 395, 402, 413, 420]
-    dates = [NOW - timedelta(hours=6*i) for i in reversed(range(len(values)))]
-    tomorrow = NOW + timedelta(days=1)
     fig = go.Figure()
-    fig.add_scatter(x=dates, y=values, mode="lines", name="Observed",
+    fig.add_scatter(x=DATES, y=FLOWS, mode="lines", name="Observed",
                     line=dict(color=BLUE, width=3), hovertemplate="%{y} m³/s")
-    fig.add_scatter(x=[NOW], y=[420], mode="markers", showlegend=False,
+    fig.add_scatter(x=[NOW], y=[FLOWS[-1]], mode="markers", showlegend=False,
                     marker=dict(color=BLUE, size=12), hoverinfo="skip")
-    fig.add_scatter(x=[tomorrow], y=[475], name="24h forecast", mode="markers",
+    fig.add_scatter(x=[TOMORROW], y=[FORECAST], name="24h forecast", mode="markers",
                     marker=dict(color=TEAL, symbol="diamond", size=13),
-                    error_y=dict(type="data", array=[45], arrayminus=[35],
+                    error_y=dict(type="data", array=[HIGH - FORECAST], arrayminus=[FORECAST - LOW],
                                  symmetric=False, width=8, color=TEAL),
-                    hovertemplate="475 m³/s · Range 440–520<extra></extra>")
-    for level, name, color in [(450, "Watch", "#ad5b00"), (500, "Danger", "#dc2626")]:
+                    hovertemplate=f"{FORECAST} m³/s · Range {LOW}–{HIGH}<extra></extra>")
+    for level, name, color in [(WATCH, "Watch", "#ad5b00"), (DANGER, "Danger", "#dc2626")]:
         fig.add_hline(y=level, line_dash="dash", line_color=color, line_width=1.4,
                       annotation_text=f"{name} {level}", annotation_position="top left",
                       annotation_font_color=color)
     fig.add_vline(x=NOW, line_dash="dot", line_width=1, line_color="#162440")
-    fig.update_xaxes(tickvals=dates[::8]+[tomorrow],
+    fig.update_xaxes(tickvals=DATES[::8]+[TOMORROW],
                      ticktext=["Jul 12", "Jul 14", "Jul 16", "Now", "+24h"],
-                     range=[dates[0], tomorrow+timedelta(hours=10)])
+                     range=[DATES[0], TOMORROW+timedelta(hours=10)])
     fig.update_yaxes(range=[200, 550], dtick=50, title="m³/s")
     fig.update_layout(height=300, margin=dict(l=5, r=16, t=14, b=0),
                       template="plotly_white", font=dict(size=13, color="#253653"),

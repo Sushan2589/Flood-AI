@@ -18,7 +18,7 @@ nav a:first-of-type,nav a:hover {background:#145af5}
 .metrics b {color:#145af5}
 .metrics i {color:#00a199;font-size:0.9vw;font-style:normal;letter-spacing:1px}
 .metrics i,.metrics img {float:right;margin-top:8px}
-.meter {margin:7px 0;height:10px;border-radius:9px;background:linear-gradient(to right,#ffa600 42%,#dbe4f1 42%)}
+.meter {margin:7px 0;height:10px;border-radius:9px;background:linear-gradient(to right,#ffa600 var(--risk),#dbe4f1 var(--risk))}
 .panel h2,.st-key-flow h2,.st-key-map h2 {font-size:21px;font-weight:750;padding:0;margin:0;scroll-margin-top:80px}
 h2 small {float:right;color:#455875;background:#eef4fa;font-size:12px}
 .panel {min-height:208px;overflow:auto}
