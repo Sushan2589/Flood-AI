@@ -51,3 +51,49 @@ class InputTests(unittest.TestCase):
         self.assertEqual(result["basin_precip"], 0)
         with self.assertRaises(ValueError):
             features(rows[1:])
+
+    def test_digest_precedes_deserialization(self):
+        from unittest.mock import patch
+        from services import ensemble
+        with patch.object(ensemble, "artifact") as path:
+            path.return_value.read_bytes.return_value = b"unknown"
+            with self.assertRaisesRegex(ValueError, "digest"):
+                ensemble.load()
+
+    def test_feature_order_and_reconstruction(self):
+        import numpy as np
+        from unittest.mock import Mock
+        from services.ensemble import predict
+        from services.features import features
+        rows = history(self.today, get=self.get)
+        columns = list(reversed(features(rows)))
+        model = Mock()
+        model.predict.return_value = [.1]
+        model.classes_ = [0, 1]
+        model.predict_proba.return_value = np.array([[.7, .3]])
+        names = list("abcdef")
+        bundle = dict(features=columns, model_names=names, base_models=dict.fromkeys(names, model),
+                      meta_learner=model, q_low_model=model, q_high_model=model,
+                      threshold=6.69, flood_clf=model)
+        result = predict(bundle, [rows])[0]
+        self.assertAlmostEqual(result.flow, .3)
+        self.assertEqual(list(model.predict.call_args_list[0].args[0]), columns)
+        self.assertEqual(result.score, .3)
+        model.predict.return_value = [np.nan]
+        with self.assertRaises(ValueError):
+            predict(bundle, [rows])
+
+    def test_replay_excludes_target(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from services.ensemble import Prediction
+        from validate_model import evaluate
+        rows = history(self.today, get=self.get)
+        target = replace(rows[-1], day=self.today, main=.5)
+        with patch("validate_model.predict", return_value=[
+            Prediction(.4, .1, .6, .01, 6.69, {})
+        ]) as predictor:
+            metrics = evaluate(rows+[target], {})
+            self.assertEqual(predictor.call_args.args[1], [rows])
+            self.assertAlmostEqual(metrics["model_mae_m3s"], .1)
+            self.assertAlmostEqual(metrics["persistence_mae_m3s"], .3)

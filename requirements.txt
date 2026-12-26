@@ -3,3 +3,6 @@ plotly==7.3.0
 Pillow>=11,<14
 
 pandas>=2.2,<4
+
+numpy>=2,<3
+threadpoolctl>=3,<4
