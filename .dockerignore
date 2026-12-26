@@ -5,6 +5,7 @@ test*.py
 !assets/
 !assets/*.webp
 !assets/*.css
+!assets/nepal.json
 !services/
 !services/*.py
 !views/

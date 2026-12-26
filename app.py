@@ -15,6 +15,7 @@ routes = [
     st.Page(f"views/{slug}.py", title=title, icon=f":material/{icon}:")
     for slug, title, icon in [
         ("overview", "Overview", "home"),
+        ("national", "National overview", "public"),
         ("river_map", "River map", "map"),
         ("forecast", "Forecast", "show_chart"),
         ("history", "History", "history"),
@@ -33,7 +34,7 @@ with st.sidebar:
     </svg><br>Flood AI</div>
     """)
     for index, route in enumerate(routes):
-        if index in (0, 4):
+        if index in (0, 5):
             st.caption("MONITORING" if index == 0 else "INTELLIGENCE")
         st.page_link(route)
     st.divider()
@@ -42,6 +43,8 @@ with st.sidebar:
     connected = page.title in ("Overview", "Forecast", "History", "River map")
     if page.title == "Model Intelligence":
         st.caption("Local research results · No alerts")
+    elif page.title == "National overview":
+        st.caption("Nepal · Six river groups")
     elif not connected:
         st.caption("This page uses isolated demo data.")
 
@@ -60,5 +63,5 @@ if snapshot:
         live.outlook(snapshot, detailed=page.title == "Forecast")
 else:
     page.run()
-    if page.title != "Model Intelligence":
+    if page.title not in ("Model Intelligence", "National overview"):
         st.caption("Fictional readings and alerts · No live warnings")

@@ -11,7 +11,7 @@ BASE = Path(__file__).resolve().parent
 
 def release_files():
     for name in ("Dockerfile", ".dockerignore", "compose.yaml", "requirements.txt",
-                 "packages.txt", ".streamlit/config.toml", "assets/style.css", "assets/terrain.webp"):
+                 "packages.txt", ".streamlit/config.toml", "assets/style.css", "assets/nepal.json", "assets/terrain.webp"):
         yield BASE/name, name
     for folder in (BASE/"views", BASE/"services", BASE):
         for path in sorted(folder.glob("*.py")):
