@@ -74,3 +74,8 @@ Thumbs.db
 
 # Public Natural Earth outline
 !/assets/nepal.json
+
+node_modules/
+/site/lib/
+!/package.json
+!/package-lock.json
