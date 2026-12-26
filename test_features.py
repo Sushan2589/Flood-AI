@@ -43,3 +43,16 @@ class FeatureTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(app.slider[0].value, 18)
         self.assertEqual(demo.PROBABILITY, 42)
+
+    def test_alert_review_and_preview(self):
+        app = open_page("alerts")
+        app.button[-1].click().run()
+        self.assertEqual(len(app.success), 1)
+        app.radio[0].set_value("Rainfall").run()
+        self.assertEqual(sum("Rainfall increased" in m.value for m in app.markdown), 1)
+        app.radio[1].set_value("SMS").run()
+        self.assertIn("[DEMO]", app.code[0].value)
+        app.selectbox[0].select("Alert").run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.code)
+        self.assertEqual(len(app.success), 1)

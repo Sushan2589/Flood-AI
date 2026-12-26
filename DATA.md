@@ -25,3 +25,13 @@ discharge gauge.
 - Measure discharge MAE, interval coverage and width, probability calibration,
   missed events, false alarms and warning lead time by station and season.
   Document the model version, feature order and validation period before integration.
+
+## Demo fixtures
+
+Change values in `demo.py`. The 25 synthetic samples are six hours apart.
+History uses intervals ending inside the selected window. Its rainfall values are
+basin totals per interval. Gongar and Busti series are illustrative transformations
+of Singati. Replace these with independently sourced station series. Resample
+the UI for daily inputs rather than treating daily data as six-hour measurements.
+Keep station metadata, event times, thresholds, scenarios and the snapshot aligned.
+Run `python -m unittest` inside the virtual environment after updating fixtures.
