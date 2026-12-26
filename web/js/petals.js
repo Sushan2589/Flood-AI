@@ -3,7 +3,7 @@
   F.initPetals = function (host) {
     if (!host || F.reduced) return;
     const rnd = F.rng ? F.rng(7) : Math.random;
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 30; i++) {
       const p = document.createElement('i');
       p.style.setProperty('--x', (rnd() * 100).toFixed(1) + '%');
       p.style.setProperty('--s', (10 + rnd() * 14).toFixed(1) + 'px');

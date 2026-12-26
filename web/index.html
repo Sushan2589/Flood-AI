@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/story.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
   </defs>
 </svg>
 
+<div class="petals" id="petals" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Flood AI home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 30 14 11l5 7 5-9 14 21z"/><path fill="none" stroke="#4fa3c7" stroke-width="3" stroke-linecap="round" d="M19 22c8 3-6 6 1 10s-3 5-1 6"/></svg>
@@ -53,7 +55,6 @@
 
 <!-- HERO -->
 <section class="hero" id="hero" data-bg="#f3efe6" data-fg="#16140f" data-nav="#16140f" aria-label="Introduction">
-  <div class="hero-sun" aria-hidden="true"></div>
   <div class="hero-photo" id="heroPhoto" role="img" aria-label="Photograph of the Himalayan peaks Tawoche and Cholatse above the Khumbu valley, Nepal">
     <img src="img/pheriche.jpg" alt="" decoding="async" fetchpriority="high">
   </div>
@@ -79,7 +80,6 @@
       <use href="#rhodo" x="440" y="40" width="64" height="64"/>
     </g>
   </svg>
-  <div class="petals" id="petals" aria-hidden="true"></div>
 
   <div class="hero-rule top" aria-hidden="true"><span>Flood AI / Nepal river systems</span><span>Forecast journal</span></div>
   <div class="hero-copy wrap">
@@ -97,12 +97,13 @@
 <div id="journey-start"></div>
 
 <!-- 01 HIMALAYAS -->
-<section class="chapter" id="journey" data-bg="#e8f1f5" data-fg="#0e1f24" data-nav="#0e1f24" data-river="62">
+<section class="chapter" id="journey" data-bg="#f3efe6" data-fg="#16140f" data-nav="#16140f" data-river="62">
+  <div class="inkphoto" aria-hidden="true"><img src="img/annapurna.jpg" alt="" loading="lazy" decoding="async"></div>
   <span class="bloom" style="--s:150px; right:6%; top:10%"><svg><use href="#rhodo"/></svg></span>
   <div class="wrap two">
     <div>
       <p class="eyebrow reveal"><b>01</b> The Himalayas</p>
-      <h2 class="reveal">Nepal is a staircase of ice, rock and rain.</h2>
+      <h2 class="reveal">Nepal is a staircase of <em>ice, rock</em> and rain.</h2>
     </div>
     <div class="prose reveal" style="--d:.15s">
       <p class="lead">Within roughly 200&nbsp;km, the land drops from the world's highest summits to the warm lowland plains. Glaciers, snowfields and monsoon clouds feed three great river systems: the <strong>Koshi</strong>, the <strong>Narayani</strong> and the <strong>Karnali</strong>.</p>
@@ -117,7 +118,7 @@
     <div class="wrap scene-grid">
       <div class="scene-text">
         <p class="eyebrow"><b>02</b> The journey of water</p>
-        <h2>Three sources, one river.</h2>
+        <h2>Three sources, <em>one river.</em></h2>
         <ol class="steps" id="waterSteps">
           <li data-step="0"><h3>Rain</h3><p>Monsoon storms stall against the mountain wall and release their water in hours, not weeks.</p></li>
           <li data-step="1"><h3>Snowmelt</h3><p>Warm days send glacier and snowpack meltwater into streams, steadily raising the baseline.</p></li>
@@ -148,11 +149,21 @@
 </section>
 
 <!-- 03 THREAT -->
-<section class="chapter dark" id="threat" data-bg="#102a33" data-fg="#eaf3f6" data-nav="#eaf3f6" data-river="70">
+<section class="chapter dark" id="threat" data-bg="#0f1f26" data-fg="#eaf3f6" data-nav="#eaf3f6" data-river="70">
+  <div class="inkphoto night" aria-hidden="true"><img src="img/pheriche.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="storm" aria-hidden="true"><div class="rain"></div><div class="rain r2"></div><div class="bolt"></div></div>
+  <div class="flood-rise" id="floodRise" aria-hidden="true">
+    <div class="surf">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z"/></svg>
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q75 40 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z"/></svg>
+    </div>
+    <div class="body"></div>
+  </div>
   <span class="bloom" style="--s:110px; left:4%; bottom:8%"><svg><use href="#rhodo"/></svg></span>
   <div class="wrap">
     <p class="eyebrow reveal"><b>03</b> The growing threat</p>
-    <h2 class="reveal">When the river outgrows its bed.</h2>
+    <p class="alert-strip reveal">Illustrative · water level rising</p>
+    <h2 class="reveal">The flood<br>is <em>coming.</em></h2>
     <div class="threat-grid">
       <div class="reveal" style="--d:.1s">
         <p class="lead">Floods in Nepal rarely arrive without warning signs — they build. Rain on saturated slopes, snowmelt on top of monsoon flow, a swollen tributary meeting the main stem.</p>
@@ -176,7 +187,7 @@
   <span class="bloom" style="--s:130px; right:3%; top:6%"><svg><use href="#rhodo"/></svg></span>
   <div class="wrap">
     <p class="eyebrow reveal"><b>04</b> Live monitoring <span class="mock-tag">Mock conditions</span></p>
-    <h2 class="reveal">Three basins, one watchful eye.</h2>
+    <h2 class="reveal">Three basins, <em>one</em> watchful eye.</h2>
     <div class="map-grid">
       <div class="map-card reveal">
         <svg id="nepalMap" viewBox="0 0 760 450" role="group" aria-label="Schematic map of Nepal with the Tamakoshi, Koshi and Karnali river basins"></svg>
@@ -194,7 +205,7 @@
 <section class="chapter dark" id="forecast" data-bg="#0b1c24" data-fg="#e7f1f4" data-nav="#e7f1f4" data-river="55">
   <div class="wrap">
     <p class="eyebrow reveal"><b>05</b> The prediction <span class="mock-tag">Mock forecast</span></p>
-    <h2 class="reveal">What the river may do next — and how sure we are.</h2>
+    <h2 class="reveal">What the river <em>may</em> do next — and how sure we are.</h2>
     <div class="fc-grid">
       <div class="reveal" style="--d:.1s">
         <div class="tabs" role="tablist" aria-label="Forecast basin" id="fcTabs"></div>
@@ -218,7 +229,7 @@
   <span class="bloom" style="--s:140px; left:5%; top:7%"><svg><use href="#rhodo"/></svg></span>
   <div class="wrap">
     <p class="eyebrow reveal"><b>06</b> The intelligence</p>
-    <h2 class="reveal">From a raindrop to a decision.</h2>
+    <h2 class="reveal">From a raindrop to a <em>decision.</em></h2>
     <p class="lead reveal">Flood&nbsp;AI turns scattered observations into one forecast and an honest statement of uncertainty. Select a stage to see what happens.</p>
     <div class="pipe reveal" style="--d:.15s">
       <ol class="pipe-track" id="pipeTrack" aria-label="Flood AI pipeline stages"></ol>
@@ -228,25 +239,88 @@
 </section>
 
 <!-- 07 PROTECTION -->
-<section class="chapter close" id="protection" data-bg="#f6f9fb" data-fg="#0e1f24" data-nav="#0e1f24" data-river="50">
-  <span class="bloom" style="--s:170px; right:8%; top:12%"><svg><use href="#rhodo"/></svg></span>
-  <span class="bloom" style="--s:100px; right:2%; top:34%"><svg><use href="#rhodo"/></svg></span>
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow reveal"><b>07</b> The protection</p>
-      <h2 class="reveal">Hours of warning change what a family can save.</h2>
+<section class="chapter close" id="protection" data-bg="#f3efe6" data-fg="#16140f" data-nav="#16140f" data-river="50">
+  <div class="inkphoto" aria-hidden="true" style="height:min(46vh,420px)"><img src="img/annapurna.jpg" alt="" loading="lazy" decoding="async"></div>
+  <span class="bloom" style="--s:150px; right:5%; top:6%"><svg><use href="#rhodo"/></svg></span>
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>07</b> The protection &middot; prevention &middot; preparedness</p>
+    <div class="protect-head">
+      <h2 class="reveal">Hours of warning <em>change</em> what a family can save.</h2>
+      <div class="prose reveal" style="--d:.15s">
+        <p class="lead">A forecast only matters when it reaches someone who can act. Floods cannot always be stopped, but their damage can be: by caring for the land, by preparing before the rains, and by moving early when the warning comes.</p>
+      </div>
     </div>
-    <div class="prose reveal" style="--d:.15s">
-      <p class="lead">A forecast only matters when it reaches someone who can act. The early-warning page is built for speed: no animation, large type, plain language, and actions for every risk level.</p>
-      <p><a class="btn solid" href="warning.html">Open the early-warning page →</a></p>
-      <p class="muted small">Research prototype. Flood&nbsp;AI does not issue official warnings. Always follow guidance from Nepal's Department of Hydrology and Meteorology and local authorities.</p>
+
+    <figure class="evac reveal">
+      <svg viewBox="0 0 960 340" role="img" aria-label="Illustration: a warning bell rings over a riverside village while people walk up a path to a shelter on higher ground.">
+        <defs><linearGradient id="evMist" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16140f" stop-opacity=".16"/><stop offset="1" stop-color="#16140f" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 210 120 120 190 170 300 70 400 170 520 110 640 190 800 90 960 200V340H0Z" fill="url(#evMist)"/>
+        <path d="M0 250Q180 200 360 232T620 214Q820 190 960 150V340H0Z" fill="#cdd5c3"/>
+        <path d="M620 214Q820 190 960 150V340H620Z" fill="#aebf9f"/>
+        <g class="w1"><svg x="0" y="262" width="1920" height="40" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="#4fa3c7" d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z"/></svg></g>
+        <g class="w2" opacity=".55"><svg x="0" y="270" width="1920" height="40" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="#2f6f93" d="M0 20Q75 40 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z"/></svg></g>
+        <rect y="296" width="960" height="44" fill="#4fa3c7" opacity=".7"/>
+        <g fill="#16140f">
+          <g transform="translate(110 244)"><rect x="-20" y="-24" width="40" height="24" fill="#ece5d6" stroke="#16140f"/><path d="M-26 -24 0 -46 26 -24Z"/></g>
+          <g transform="translate(190 250)"><rect x="-17" y="-20" width="34" height="20" fill="#ece5d6" stroke="#16140f"/><path d="M-22 -20 0 -38 22 -20Z"/></g>
+          <g transform="translate(265 246)"><rect x="-19" y="-22" width="38" height="22" fill="#ece5d6" stroke="#16140f"/><path d="M-24 -22 0 -42 24 -22Z"/></g>
+        </g>
+        <g transform="translate(190 120)"><circle class="ring-a" r="26"/><circle class="ring-a" r="26"/><circle class="ring-a" r="26"/><path d="M-9 10Q-9 -8 0 -10Q9 -8 9 10Z" fill="#c2264b"/><rect x="-2" y="-18" width="4" height="8" fill="#16140f"/><circle cy="13" r="3" fill="#16140f"/></g>
+        <path id="evPath" class="dash" d="M265 246C420 240 470 190 560 170S720 120 800 96" fill="none" stroke="#16140f" stroke-width="2"/>
+        <g transform="translate(800 96)"><path d="M0 0V-40" stroke="#16140f" stroke-width="2"/><path d="M0 -40 30 -32 0 -24Z" fill="#c2264b"/><rect x="-26" y="-4" width="52" height="30" fill="#ece5d6" stroke="#16140f"/><path d="M-32 -4 0 -22 32 -4Z" fill="#16140f"/></g>
+        <g fill="#c2264b"><circle r="5"><animateMotion dur="7s" repeatCount="indefinite" begin="0s"><mpath href="#evPath"/></animateMotion></circle><circle r="5"><animateMotion dur="7s" repeatCount="indefinite" begin="1.2s"><mpath href="#evPath"/></animateMotion></circle><circle r="4"><animateMotion dur="7s" repeatCount="indefinite" begin="2.4s"><mpath href="#evPath"/></animateMotion></circle></g>
+        <text x="830" y="144" font-family="monospace" font-size="11" letter-spacing="1.5" fill="#16140f">SHELTER</text>
+      </svg>
+      <figcaption>Schematic: warning &rarr; move early &rarr; reach higher ground. Not a real evacuation plan.</figcaption>
+    </figure>
+
+    <div class="three">
+      <div class="reveal">
+        <div class="n">i</div>
+        <h3>Prevention</h3><p class="when">Year-round &middot; communities &amp; government</p>
+        <ul>
+          <li><b>Keep the slopes alive</b><span>Forests, terraces and grass hold soil and slow the rain before it reaches the river.</span></li>
+          <li><b>Strengthen river banks</b><span>Embankments, gabion walls and spurs guide the flow away from homes and fields.</span></li>
+          <li><b>Leave the floodplain free</b><span>Don't build in the river's path; keep channels and drains clear of rubbish.</span></li>
+          <li><b>Watch the river</b><span>Gauges and forecasts, such as Flood&nbsp;AI, turn the first signs into hours of notice.</span></li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:.12s">
+        <div class="n">ii</div>
+        <h3>Preparedness</h3><p class="when">Before the monsoon &middot; every household</p>
+        <ul>
+          <li><b>Know your route</b><span>Agree on the way to high ground and where the family will meet.</span></li>
+          <li><b>Pack a go-bag</b><span>Documents, medicine, water, a torch and a battery radio, in a waterproof bag.</span></li>
+          <li><b>Raise what matters</b><span>Store grain, tools and papers above the likely water line.</span></li>
+          <li><b>Practise together</b><span>Run a drill. Check on elders, children and neighbours who need help.</span></li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:.24s">
+        <div class="n">iii</div>
+        <h3>Response</h3><p class="when">When a warning arrives &middot; act early</p>
+        <ul>
+          <li><b>Move first, then wait</b><span>Go to higher ground at the warning. Don't wait to see the water.</span></li>
+          <li><b>Never cross moving water</b><span>Fast, shallow floodwater can still sweep people and vehicles away.</span></li>
+          <li><b>Switch off power</b><span>If it is safe to do so, before leaving a flooded or flooding home.</span></li>
+          <li><b>Wait for the all-clear</b><span>Return only when local authorities say it is safe.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="protect-cta reveal">
+      <a class="btn solid" href="warning.html">Open the early-warning page →</a>
+      <p class="muted small" style="max-width:56ch;margin:0">Research prototype. Flood&nbsp;AI does not issue official warnings. Always follow guidance from Nepal's Department of Hydrology and Meteorology and local authorities.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer data-bg="#f6f9fb" id="foot">
-  <p><strong>Flood AI</strong> — ForgeHacks 2026 research prototype. All readings, forecasts and warning levels on this site are <strong>mock data</strong> used to demonstrate the experience until the forecasting backend is connected. Landscape and flower art are original SVG illustrations.</p>
+<footer data-bg="#f3efe6" id="foot">
+  <div class="wave-strip" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 32Q75 6 150 32T300 32T450 32T600 32T750 32T900 32T1050 32T1200 32V64H0Z"/></svg>
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 32Q75 58 150 32T300 32T450 32T600 32T750 32T900 32T1050 32T1200 32V64H0Z"/></svg>
+  </div>
+  <p><strong>Flood AI</strong> — ForgeHacks 2026 research prototype. All readings, forecasts and warning levels on this site are <strong>mock data</strong> used to demonstrate the experience until the forecasting backend is connected. Mountain photographs: Faj2323 (<a href="https://commons.wikimedia.org/wiki/File:120408_Pheriche_Pano_4k.jpg">Pheriche panorama</a>) and Bijay Chaurasia (<a href="https://commons.wikimedia.org/wiki/File:Annapurna_Massif-IMG_5221-Pano.jpg">Annapurna panorama</a>), both CC BY-SA 4.0 via Wikimedia Commons, shown in greyscale. Flower and diagram art are original SVG illustrations.</p>
 </footer>
 
 <svg id="river" aria-hidden="true"></svg>

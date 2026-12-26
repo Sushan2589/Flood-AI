@@ -58,5 +58,16 @@
     };
     input.addEventListener('input', update);
     input.value = 110; update();
+
+    // The whole chapter floods as you scroll through it.
+    const sec = F.$('#threat'), rise = F.$('#floodRise');
+    const setRise = () => {
+      const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      const p = F.reduced ? 0.5 : F.clamp((vh - r.top) / (r.height + vh * 0.2));
+      rise.style.setProperty('--rise', (p * p * (3 - 2 * p)).toFixed(3));
+    };
+    let tick = false;
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; setRise(); }); } }, { passive: true });
+    setRise();
   };
 })(window.Flood);
