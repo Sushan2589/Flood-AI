@@ -113,3 +113,47 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
  .status{margin-block:16px}
  .heading{gap:4px}
 }
+
+.prediction,.pipeline,.warningGrid,.ridge,.guidance{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start;padding:3vw 0;border-top:1px solid var(--line)}
+.prediction{grid-template-columns:1fr 1.75fr;gap:4vw}
+.prediction h2{color:var(--sea)}
+.prediction h2 small,.ridge small{font:400 25px Field,Georgia;letter-spacing:0}
+.interval{margin:32px 0;padding:24px 0;border-block:1px solid var(--line)}
+.interval h3{font-size:clamp(24px,2.3vw,42px);color:var(--red);margin:10px 0}
+.interval p,.plot p,.note{font-size:15px;max-width:65ch}
+.plot{background:#e9eddd;padding:2.5vw;min-width:0}
+.plot b{margin-right:auto}
+.plot svg{width:100%;display:block;overflow:visible;font-size:16px;fill:var(--ink)}
+#scrub{accent-color:var(--ink);width:100%}
+#value{display:block;font-weight:bold}
+.intelligence,.members{background:var(--ink);color:var(--paper);--line:#eee6d85e}
+.intelligence header,.intelligence select,.intelligence nav{background:var(--ink)}
+.intelligence em,.intelligence strong{color:#9ce7cb}
+.intelligence .label:before{background:#eb8974}
+.intelligence footer{border-top:1px solid var(--line)}
+.pipeline>div:first-child p{margin-bottom:40px}
+.members details{border-block-end:1px solid var(--line);padding:16px 0}
+.members summary{cursor:pointer;font-weight:500;font-size:18px}
+.members strong{float:right}
+.members span{display:block;margin-top:12px;height:3px;background:#87ccb4;transform-origin:left;animation:grow .8s}
+@keyframes grow{from{transform:scaleX(0)}}
+.ridge{padding-bottom:0}
+.guidance{padding:4vw var(--pad);background:#efe5d2;align-items:center}
+.guidance h2{font-size:clamp(44px,4.5vw,88px)}
+.guidance>div+div{border-left:3px solid var(--red);padding-left:32px}
+.warningGrid h3{margin-top:0}
+.warnings .field{min-height:0}
+@media(max-width:900px){
+ .prediction,.pipeline,.warningGrid,.ridge,.guidance{grid-template-columns:1fr;padding-block:34px;gap:36px}
+ .plot{padding:14px;grid-row:2}
+ .plot .tools{gap:6px;font-size:14px}
+ .plot svg{font-size:24px}
+ .guidance>div+div{padding-left:18px}
+ .heading h1{font-size:clamp(46px,11vw,66px)}
+}
+
+.warnings main{animation:none}
+@media(max-width:600px){
+ .plot svg{font-size:22px}
+ .guidance p{font-size:17px}
+}

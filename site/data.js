@@ -1,5 +1,5 @@
 export const $ = s=>document.querySelector(s)
-export const fmt = n=>n==null?'Unavailable':n.toLocaleString('en-US',{maximumFractionDigits:2})
+export const fmt = n=>n==null?'Unavailable':(Math.abs(n)<.005?0:n).toLocaleString('en-US',{maximumFractionDigits:2})
 export const names={tamakoshi:'Tamakoshi',koshi:'Koshi',karnali:'Karnali',narayani:'Narayani'}
 export const label = name=>name.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
 const select=$('#basin')
