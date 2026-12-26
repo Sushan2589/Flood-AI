@@ -1,8 +1,38 @@
 # Flood AI
 
-A Streamlit dashboard for exploring daily river discharge across six rivers in Nepal. Built for ForgeHacks December 2026. **Research prototype only. Never use it to issue warnings.**
+Explore daily river flow across Nepal, from snow and rain to a six-model research forecast. **This project does not issue emergency alerts.** Use [Nepal DHM](https://www.dhm.gov.np/) for official guidance.
 
-[Hackathon walkthrough](DEVPOST.md) · [Deployment](DEPLOYMENT.md) · [Model comparison](BENCHMARK.md)
+![Illustrated Himalayan opening of the Flood AI river journal](docs/journal.jpg)
+
+## Start the new website
+
+Use Python 3.13, Node.js with npm and PowerShell from this directory. If you already have the configured environment, skip the first three lines.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-api.txt
+npm ci
+$env:FLOODAI_MODEL_DIR = 'D:\alljoblibs'
+.\.venv\Scripts\python -m uvicorn api:app --host 127.0.0.1 --port 8914
+```
+
+Open [Flood AI](http://127.0.0.1:8914) or [interactive API docs](http://127.0.0.1:8914/docs). Stop with Ctrl+C. The frontend uses native JavaScript modules. npm installs local fonts and the optional Three.js renderer. No separate frontend server is needed.
+
+- Explore the illustrated home story, basin monitoring, forecast, AI Intelligence, warnings and mission pages.
+- Monitoring opens in 2D. Select **3D terrain** to rotate the relief, then zoom to a point. Elevation is exaggerated and the river lines are generalized.
+- Forecast compares the next modeled day with persistence. Only completed UTC days feed the stack. No fake live fallback is used.
+- Tamakoshi, Koshi, Karnali and Narayani each require their original private file named `<basin>_bundle.joblib`. The first request can take time to load a model and retrieve Open-Meteo data. A public clone alone has the story, safety guidance and source information, with explicit errors on unavailable estimates.
+- The forward method and several input formulas were reconstructed from metadata. The diagnostic replay found poor interval coverage for some basins. These estimates are experimental and must not drive warnings.
+
+[API guide](API.md) · [Model inventory and replay](MODEL_GUIDE.md) · [Design research](DESIGN.md) · [Older Streamlit benchmark](BENCHMARK.md)
+
+## Checks
+
+Run `.\.venv\Scripts\python -m unittest -q` with the model directory configured. For browser testing, install Playwright in a development environment with `python -m pip install playwright`, then `python -m playwright install chromium`. With the site running, use `python checks/live.py` for real data checks and `python checks/browser.py` for UI checks. The checks exercise both desktop and phone widths, a simulated unavailable provider and keyboard controls. They send no alerts.
+
+## Original Streamlit workspace
+
+The previous Streamlit dashboard, experimental Singati models and six-river national view are still available. The [ForgeHacks walkthrough](DEVPOST.md) and [private deployment guide](DEPLOYMENT.md) describe that earlier application only. They do not package the new site.
 
 ![Overview showing modeled discharge and the three basin sites](docs/overview.png)
 
@@ -10,7 +40,7 @@ A Streamlit dashboard for exploring daily river discharge across six rivers in N
 
 Open **National overview** in the sidebar or visit `/national`. Select a river marker or use the dropdown to explore Tamakoshi, Saptakoshi, Karnali, Narayani, Bagmati and West Rapti. Tamakoshi has three sites. Each additional river has one.
 
-Compare daily modeled discharge or percentage change from the first day. Export selected series in m³/s. The map uses a bundled [Natural Earth](https://www.naturalearthdata.com/) outline and DHM site coordinates. Grid alignment is provisional. See [data notes](DATA.md). Local model inference remains specific to Singati.
+Compare daily modeled discharge or percentage change from the first day. Export selected series in m³/s. The map uses a bundled [Natural Earth](https://www.naturalearthdata.com/) outline and DHM site coordinates. Grid alignment is provisional. See [data notes](DATA.md). Within Streamlit, local model inference remains specific to Singati.
 
 ## Why compare forecasts?
 

@@ -4,6 +4,7 @@ From the project root, use 64-bit Python 3.13 and a virtual environment. In Powe
 
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements-api.txt
+npm ci  # Optional for API-only use
 $env:FLOODAI_MODEL_DIR = 'D:\alljoblibs'
 .\.venv\Scripts\python -m uvicorn api:app --host 127.0.0.1 --port 8914
 ```
@@ -22,7 +23,7 @@ All endpoints are read-only GET requests. Use tamakoshi, koshi, karnali or naray
 | /api/{basin} | Full snapshot including request coordinates and site keys |
 | /api/{basin}/observations | Most recent completed UTC day of modeled inputs |
 | /api/{basin}/history | 45 days of model data in chronological order |
-| /api/{basin}/forecast | Research discharge, six members, persistence and feature summaries |
+| /api/{basin}/forecast | Research discharge, six members, Ridge coefficients, persistence and feature summaries |
 | /api/{basin}/uncertainty | Experimental padded quantiles and recent replay hits |
 | /api/{basin}/risk | Research discharge levels. No probability |
 | /api/{basin}/anomalies | Upstream daily difference versus the saved p99 |
