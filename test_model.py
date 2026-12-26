@@ -97,3 +97,29 @@ class InputTests(unittest.TestCase):
             self.assertEqual(predictor.call_args.args[1], [rows])
             self.assertAlmostEqual(metrics["model_mae_m3s"], .1)
             self.assertAlmostEqual(metrics["persistence_mae_m3s"], .3)
+
+
+class PanelTests(unittest.TestCase):
+    def test_explicit_run_and_failed_retry(self):
+        from unittest.mock import patch
+        from streamlit.testing.v1 import AppTest
+        from services.ensemble import Prediction
+        from services.model_inputs import Day
+        data = Day(date(2026, 5, 1), .2, 1., .5, 4., 0, 0, 15, 10, 0, 16, .24)
+        result = Prediction(.6, .7, .8, .1, 6.69, {"example": .6})
+        with patch("model_panel.run", side_effect=[(data, result), ValueError("bad input")]) as run:
+            app = AppTest.from_string("""
+from model_panel import panel
+from types import SimpleNamespace
+from datetime import date
+panel(SimpleNamespace(fetched=1, today=date(2026, 5, 2)))
+""", default_timeout=60).run()
+            run.assert_not_called()
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[1].value, "0.600")
+            self.assertIn("withheld", app.info[0].value)
+            with self.assertLogs(level="ERROR"):
+                app.button[0].click().run()
+            self.assertFalse(app.metric)
+            self.assertEqual(len(app.error), 1)

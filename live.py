@@ -81,6 +81,9 @@ def outlook(snap, detailed=False):
                           margin=dict(l=12, t=10, b=5, r=16))
         st.plotly_chart(fig, config={"displaylogo": False})
     st.info("Flood probability and warning thresholds are unavailable for these estimates.")
+    if detailed and site == "Singati":
+        from model_panel import panel
+        panel(snap)
     stations(snap)
 
 
