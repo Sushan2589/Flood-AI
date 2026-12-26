@@ -40,3 +40,14 @@ class InputTests(unittest.TestCase):
         self.rivers.pop()
         with self.assertRaises(ValueError):
             history(self.today, get=self.get)
+
+    def test_features(self):
+        from services.features import features
+        rows = history(self.today, get=self.get)
+        result = features(rows)
+        self.assertEqual(len(result), 58)
+        self.assertEqual(result["q_main"], .2)
+        self.assertEqual(result["soil_mid"], .24)
+        self.assertEqual(result["basin_precip"], 0)
+        with self.assertRaises(ValueError):
+            features(rows[1:])
