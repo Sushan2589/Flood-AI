@@ -30,13 +30,16 @@ Nepal's Department of Hydrology and Meteorology and the Copernicus Climate Data 
 
 ## Development status
 
-The Streamlit Overview runs on a fixed fictional snapshot for Singati. Explore the discharge chart, pan or zoom the illustrated basin, and select **View forecast** for the sample range. Refresh reloads the same data. The generated terrain is illustrative. The River map page also provides an offline coordinate plot with selectable markers, pan, zoom and a station list. Coordinates come from Nepal DHM site records for [Gongar/Jagat](https://www.dhm.gov.np/hydrology/hms-Single/120), [Singati](https://www.dhm.gov.np/hydrology/rainfallSingle/114) and [Busti](https://www.dhm.gov.np/hydrology/hms-Single/106). Singati is a rainfall site. All flows and risk labels are fictional.
+Overview, Forecast, River map and History request [Open-Meteo](https://open-meteo.com/) data by default. The dashboard shows modeled daily discharge for three locations, with weather for Singati. Tomorrow is the next UTC calendar day. No local AI model, flood probability, or validated warning thresholds are applied to this feed.
 
-Use the sidebar for Overview, River map, Forecast, History, Simulator and Alerts. Forecast compares the 24-hour sample with thresholds. History filters six-hour samples and exports CSV. Simulator compares hypothetical discharge and probability values without running a model. Alerts supports session-only review and email or SMS previews without delivery.
+- **Refresh source** requests both feeds again. The timestamp shows when the request started in Nepal time. It does not identify the model run.
+- **Use demo data** switches to a fixed fictional snapshot. If either required feed fails, the dashboard labels the fallback and uses the demo throughout the page. Use **Refresh source** to retry.
+- **History** exports three or seven completed UTC days in connected mode. Demo history uses six-hour intervals.
+- **Simulator and Alerts** always use fictional inputs. They never send notifications or evaluate the connected data.
 
-See [Data and training notes](DATA.md) for the reference workflow and replacement plan. Switch themes from Settings.
+Coordinates come from Nepal DHM site records for [Gongar/Jagat](https://www.dhm.gov.np/hydrology/hms-Single/120), [Singati](https://www.dhm.gov.np/hydrology/rainfallSingle/114) and [Busti](https://www.dhm.gov.np/hydrology/hms-Single/106). Singati is a rainfall site. River grid cells can represent different streams from those intended. The terrain illustration is decorative.
 
-No live APIs, model inference or notifications are connected. Do not use this demo for flood decisions.
+This prototype is unsuitable for emergency decisions. See [Data and training notes](DATA.md) for the source contract and validation plan.
 
 ## Run locally
 
@@ -47,3 +50,6 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m streamlit run app.py
 ```
+
+
+No API keys are required. Run the offline checks with `.\.venv\Scripts\python -m unittest` from the project root.

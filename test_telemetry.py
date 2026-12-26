@@ -99,3 +99,19 @@ live.river_map(snapshot)
 """, default_timeout=60).run()
             self.assertFalse(app.exception)
             self.assertEqual(len(app.dataframe[0].value), 7)
+
+    def test_cache_rolls_over_at_utc_midnight(self):
+        app = AppTest.from_string("""
+import live
+live.source()
+""", default_timeout=60)
+        stamp = self.now.replace(hour=23, minute=59)
+        with patch("live.datetime") as clock, patch.object(
+            api, "load", return_value=(self.snapshot(), None)
+        ) as load:
+            clock.now.return_value = stamp
+            app.run()
+            clock.now.return_value = stamp + timedelta(minutes=1)
+            app.run()
+            self.assertFalse(app.exception)
+            self.assertEqual(load.call_count, 2)

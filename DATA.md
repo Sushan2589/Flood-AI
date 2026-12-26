@@ -1,4 +1,16 @@
-# Replacing the demo snapshot
+# Connected data and training plan
+
+## Connected mode
+
+`services/telemetry.py` requests [Open-Meteo Flood](https://open-meteo.com/en/docs/flood-api) discharge and [weather](https://open-meteo.com/en/docs) for the locations in `demo.SITES`. The dashboard uses Gongar, Singati and Busti rather than the reference model’s four input locations. Do not feed this snapshot directly into that model.
+
+Daily dates use UTC across both requests. The last seven completed days supply history. Today and tomorrow supply the discharge outlook. Singati weather includes precipitation, temperature extremes and optional soil moisture at 23:00 UTC on the last completed day. Model output is distinct from DHM station observations.
+
+`live.source()` keeps a complete result per session. On the next Streamlit rerun it retries after 30 minutes on success or one minute on failure. A new UTC day invalidates the cache. An idle browser does not poll. The sidebar refresh bypasses either timeout.
+
+A missing required date, null flow, negative precipitation, unexpected unit or failed request triggers whole-page demo fallback. Zero values remain valid. Missing optional moisture displays as unavailable. Dashboard dates indicate the period represented, not ensemble initialization time.
+
+## Model preparation
 
 The local reference contains inference code, a serialized model and fallback examples.
 It provides no reproducible training script or labeled training set. The fallback
