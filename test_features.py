@@ -7,7 +7,7 @@ import demo
 
 def open_page(slug):
     return demo_app().switch_page(
-        f"pages/{slug}.py"
+        f"views/{slug}.py"
     ).run()
 
 

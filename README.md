@@ -72,3 +72,20 @@ The model estimates today's UTC daily flow from yesterday's completed inputs. It
 ## Retraining and benchmark
 
 See [the 1997–2025 benchmark](BENCHMARK.md) for download, training and evaluation commands. The selected ExtraTrees candidate improved average test error but missed more high-flow days than the reference. The experimental dashboard continues to use the original local model.
+
+
+## Model Intelligence
+
+Open **Model Intelligence** in the sidebar, or visit `/intelligence`.
+
+- **Benchmark** compares the local holdout by year and model. Drag the timeline handles to inspect a period. The year selector controls metrics. Choose **High-flow detection** to inspect missed days and false flags.
+- **Feature importance** ranks the fitted ExtraTrees and LightGBM predictors. The charts summarize training importance, not the cause of a particular prediction.
+- **Current estimates** runs the local models on one shared seven-day reference window when requested. Switch off demo mode first. The result estimates today's UTC flow and cannot trigger an alert.
+
+A checkout without local artifacts shows published summary metrics. To enable all views, follow [the benchmark instructions](BENCHMARK.md), including the original trusted reference model. The candidate loader checks the SHA-256 of the original training run before opening the joblib file. If you retrain locally, only after verifying that you generated the file yourself, set the following in the same PowerShell session before starting Streamlit.
+
+```powershell
+$env:FLOODAI_CANDIDATE_SHA256 = (Get-FileHash .\models\phase11b\candidates.joblib -Algorithm SHA256).Hash
+```
+
+Never trust a digest computed from an unknown download. A new training run with different winning estimators requires updating the comparison labels and rules.

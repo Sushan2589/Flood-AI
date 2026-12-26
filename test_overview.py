@@ -25,14 +25,14 @@ class OverviewTests(unittest.TestCase):
 
     def test_pages(self):
         app = demo_app()
-        for slug in ("river_map", "forecast", "history", "simulator", "alerts"):
+        for slug in ("river_map", "forecast", "history", "intelligence", "simulator", "alerts"):
             with self.subTest(page=slug):
-                app.switch_page(f"pages/{slug}.py").run()
+                app.switch_page(f"views/{slug}.py").run()
                 self.assertFalse(app.exception)
 
     def test_station_selection(self):
         app = demo_app()
-        app.switch_page("pages/river_map.py").run()
+        app.switch_page("views/river_map.py").run()
         app.selectbox[0].select("Busti").run()
         self.assertEqual(app.metric[0].value, "465 m³/s")
         app.radio[0].set_value("Terrain illustration").run()

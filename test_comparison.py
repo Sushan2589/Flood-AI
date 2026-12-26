@@ -25,7 +25,7 @@ class ComparisonTests(unittest.TestCase):
     @unittest.skipUnless((ROOT/"holdout.csv").exists(), "Local holdout unavailable")
     def test_filters(self):
         from streamlit.testing.v1 import AppTest
-        app = AppTest.from_file("pages/intelligence.py", default_timeout=45).run()
+        app = AppTest.from_file("views/intelligence.py", default_timeout=45).run()
         self.assertFalse(app.exception)
         app.selectbox[0].select("2024")
         app.selectbox[1].select("LightGBM").run()
@@ -54,3 +54,11 @@ class ComparisonTests(unittest.TestCase):
         for name, value in flows.items():
             self.assertAlmostEqual(value, last[name])
         self.assertAlmostEqual(score, last.score_LightGBM)
+
+    def test_summary_without_local_results(self):
+        from unittest.mock import patch
+        from streamlit.testing.v1 import AppTest
+        with patch("intelligence_views.read_holdout", side_effect=FileNotFoundError):
+            app = AppTest.from_file("views/intelligence.py", default_timeout=45).run()
+            self.assertFalse(app.exception)
+            self.assertIn("unavailable", app.warning[0].value)

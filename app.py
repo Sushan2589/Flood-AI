@@ -12,7 +12,7 @@ dark = st.context.theme.type == "dark"
 surface, accent = ("#162033", "#77b5ff") if dark else ("#fff", "#145af5")
 st.html(f"<style>:root {{--card-bg:{surface}; --accent:{accent}}}</style>")
 routes = [
-    st.Page(f"pages/{slug}.py", title=title, icon=f":material/{icon}:")
+    st.Page(f"views/{slug}.py", title=title, icon=f":material/{icon}:")
     for slug, title, icon in [
         ("overview", "Overview", "home"),
         ("river_map", "River map", "map"),
