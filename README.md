@@ -1,10 +1,16 @@
 # Flood AI
 
-A Streamlit dashboard for exploring daily river discharge in Nepal’s Tamakoshi basin. Built for ForgeHacks December 2026. **Research prototype only. Never use it to issue warnings.**
+A Streamlit dashboard for exploring daily river discharge across six rivers in Nepal. Built for ForgeHacks December 2026. **Research prototype only. Never use it to issue warnings.**
 
 [Hackathon walkthrough](DEVPOST.md) · [Deployment](DEPLOYMENT.md) · [Model comparison](BENCHMARK.md)
 
 ![Overview showing modeled discharge and the three basin sites](docs/overview.png)
+
+## National overview
+
+Open **National overview** in the sidebar or visit `/national`. Select a river marker or use the dropdown to explore Tamakoshi, Saptakoshi, Karnali, Narayani, Bagmati and West Rapti. Tamakoshi has three sites. Each additional river has one.
+
+Compare daily modeled discharge or percentage change from the first day. Export selected series in m³/s. The map uses a bundled [Natural Earth](https://www.naturalearthdata.com/) outline and DHM site coordinates. Grid alignment is provisional. See [data notes](DATA.md). Local model inference remains specific to Singati.
 
 ## Why compare forecasts?
 

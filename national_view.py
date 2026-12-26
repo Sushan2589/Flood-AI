@@ -70,6 +70,13 @@ def render():
         st.caption(f"Retrieved {net.fetched.astimezone(NPT):%d %b %Y, %H:%M} NPT · "
                    "[Open-Meteo](https://open-meteo.com/) / GloFAS daily grid estimates · "
                    "River alignment unverified · No gauge readings or warnings")
+    total = len(national.site_index())
+    with st.container(key="live_metrics"):
+        a, b, c, d = st.columns(4)
+    a.metric("River groups", len(RIVERS), border=True)
+    b.metric("Sites", total, border=True)
+    c.metric("Demo sites" if net.fictional else "Reporting", len(net.flow), border=True)
+    d.metric("Unavailable", total-len(net.flow), border=True)
     chart, panel = st.columns([2, 1])
     with panel.container(border=True):
         name = st.selectbox("River", list(RIVERS), key="river_choice")
@@ -96,3 +103,63 @@ def render():
                         on_select=select_river, selection_mode="points", theme=None)
         st.caption("Select a river at its primary site · Gray indicates unavailable data · "
                    "[Natural Earth](https://www.naturalearthdata.com/) outline")
+    compare(net, site, name)
+
+
+def comparison(net, sites, relative):
+    fig = go.Figure()
+    for site in sites:
+        q = net.flow[site]
+        if relative and not q[0]:
+            continue
+        values = [100*(v/q[0]-1) for v in q] if relative else q
+        fig.add_scatter(x=net.days, y=values, name=site, mode="lines+markers",
+                        hovertemplate="%{y:,.2f}<extra>%{fullData.name}</extra>")
+    fig.add_vrect(x0=net.days[-2], x1=net.days[-1], fillcolor="#16a99c",
+                  opacity=.10, line_width=0)
+    fig.update_layout(height=340, margin=dict(l=8, r=12, t=12, b=8),
+                      hovermode="x unified", legend_orientation="h",
+                      yaxis_title="Change from first day (%)" if relative else "Discharge (m³/s)")
+    return fig
+
+
+def compare(net, site, name):
+    import pandas as pd
+
+    st.subheader(f"{name} · {site} and other sites")
+    st.caption("Seven completed days and a shaded outlook for today and tomorrow · UTC")
+    options = list(net.flow)
+    default = [s for s in [site] + [r.primary for r in RIVERS.values()]
+               if s in options]
+    chosen = st.multiselect("Compare sites", options, default=list(dict.fromkeys(default)),
+                            key=f"compare_{site}")
+    relative = st.radio("Scale", ["Discharge", "Change since first day"], horizontal=True,
+                        label_visibility="collapsed") != "Discharge"
+    skipped = [s for s in chosen if relative and not net.flow[s][0]]
+    if skipped:
+        st.caption("Zero starting flow prevents percentage comparison for " + ", ".join(skipped))
+    if len(chosen) > len(skipped):
+        st.plotly_chart(comparison(net, chosen, relative))
+    else:
+        st.info("Select a site with data or change the scale.")
+    st.caption("Flow magnitude varies by river size. A larger value does not imply greater flood risk.")
+    st.subheader("All monitoring sites")
+    rows = []
+    for s, r in national.site_index().items():
+        q = net.flow.get(s)
+        trend = ("Unavailable" if not q else "Rising" if q[-1] > q[-2]
+                 else "Falling" if q[-1] < q[-2] else "Steady")
+        rows.append({"River": r, "Site": s, "Outlook": trend,
+                     "Yesterday (m³/s)": q[-3] if q else None,
+                     "Today (m³/s)": q[-2] if q else None,
+                     "Tomorrow (m³/s)": q[-1] if q else None})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("Overview, River map, Forecast and History cover Tamakoshi. "
+               "Local AI is limited to Singati. Simulator and Alerts use fictional scenarios.")
+    if chosen:
+        data = pd.DataFrame({"Date (UTC)": net.days, "Source": "Fictional demo" if net.fictional
+                             else "Open-Meteo / GloFAS",
+                             **{f"{s} (m³/s)": net.flow[s] for s in chosen}})
+        st.download_button("Export selected flows", data.to_csv(index=False).encode("utf-8-sig"),
+                           f"nepal-{'demo' if net.fictional else 'modeled'}-{net.days[-2]}.csv",
+                           "text/csv")
