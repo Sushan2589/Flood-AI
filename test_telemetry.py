@@ -2,6 +2,8 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
+from streamlit.testing.v1 import AppTest
+
 from services import telemetry as api
 
 
@@ -48,3 +50,29 @@ class TelemetryTests(unittest.TestCase):
                 snapshot, reason = api.load()
                 self.assertIsNone(snapshot)
                 self.assertTrue(reason)
+
+    def test_recovery_and_cache(self):
+        with patch.object(api, "load", side_effect=[(None, "Offline."), (self.snapshot(), None)]) as load:
+            app = AppTest.from_string("""
+import live
+import streamlit as st
+snapshot, reason = live.source()
+if snapshot:
+    live.outlook(snapshot)
+else:
+    st.warning(reason)
+""", default_timeout=60).run()
+            self.assertIn("Offline.", app.warning[0].value)
+            next(b for b in app.button if b.label == "Refresh source").click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[0].value, "7.00")
+            app.run()
+            self.assertFalse(app.exception)
+            self.assertEqual(load.call_count, 2)
+            self.assertFalse(app.warning)
+
+    def test_actual_fallback_page(self):
+        with patch.object(api, "load", return_value=(None, "Offline.")):
+            app = AppTest.from_file("app.py", default_timeout=60).run()
+            self.assertIn("Demo fallback", app.warning[0].value)
+            self.assertEqual(len(app.get("plotly_chart")), 2)

@@ -1,12 +1,12 @@
 import unittest
 
-from streamlit.testing.v1 import AppTest
+from test_support import demo_app
 
 import demo
 
 
 def open_page(slug):
-    return AppTest.from_file("app.py", default_timeout=60).run().switch_page(
+    return demo_app().switch_page(
         f"pages/{slug}.py"
     ).run()
 

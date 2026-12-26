@@ -1,6 +1,6 @@
 import unittest
 
-from streamlit.testing.v1 import AppTest
+from test_support import demo_app
 
 from charts import hydrograph
 from demo import STATIONS
@@ -16,7 +16,7 @@ class OverviewTests(unittest.TestCase):
         self.assertEqual(forecast.y[0] + forecast.error_y.array[0], 520)
 
     def test_overview_refresh(self):
-        app = AppTest.from_file("app.py", default_timeout=60).run()
+        app = demo_app()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.get("plotly_chart")), 2)
         app.button[0].click().run()
@@ -24,14 +24,14 @@ class OverviewTests(unittest.TestCase):
         self.assertIn("Demo reloaded", app.toast[0].value)
 
     def test_pages(self):
-        app = AppTest.from_file("app.py", default_timeout=60).run()
+        app = demo_app()
         for slug in ("river_map", "forecast", "history", "simulator", "alerts"):
             with self.subTest(page=slug):
                 app.switch_page(f"pages/{slug}.py").run()
                 self.assertFalse(app.exception)
 
     def test_station_selection(self):
-        app = AppTest.from_file("app.py", default_timeout=60).run()
+        app = demo_app()
         app.switch_page("pages/river_map.py").run()
         app.selectbox[0].select("Busti").run()
         self.assertEqual(app.metric[0].value, "465 m³/s")

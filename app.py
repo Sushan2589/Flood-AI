@@ -1,8 +1,9 @@
-"""Shared navigation for the fictional Tamakoshi demo."""
+"""Shared navigation for the Tamakoshi dashboard."""
 from pathlib import Path
 
 import streamlit as st
 
+import live
 from ui import illustrated_html
 
 st.set_page_config(page_title="Flood AI", page_icon="🌊", layout="wide")
@@ -36,7 +37,19 @@ with st.sidebar:
         st.page_link(route)
     st.divider()
     st.caption("Choose light or dark under ⋮ → Settings.")
-    st.caption("Demo only · No live monitoring or notifications.")
+    demo_mode = st.toggle("Use demo data", key="demo_mode")
+    connected = page.title in ("Overview", "Forecast")
+    if not connected:
+        st.caption("This page uses isolated demo data.")
 
-page.run()
-st.caption("Fictional readings and alerts · No live warnings")
+snapshot = None
+if connected and not demo_mode:
+    snapshot, reason = live.source()
+    if snapshot is None:
+        st.warning(f"{reason} Demo fallback · Fictional data only. Use Refresh source to retry.")
+if snapshot:
+    live.heading(page.title, snapshot)
+    live.outlook(snapshot, detailed=page.title == "Forecast")
+else:
+    page.run()
+    st.caption("Fictional readings and alerts · No live warnings")
