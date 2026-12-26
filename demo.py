@@ -35,3 +35,18 @@ def level(flow, probability=0):
     if flow >= WATCH or probability >= WATCH_PROB:
         return "Watch"
     return "Normal"
+
+
+# Six-hour totals ending at the corresponding timestamp.
+RAIN_SERIES = [0, 0, 1, 3, 2, 1, 0, 2, 4, 6, 2, 3, 5, 1, 4, 4, 7, 5, 3, 6, 4, 6, 9, 13, 8]
+HISTORY = {
+    "Singati": FLOWS,
+    "Gongar": [round(flow * 2 / 3) for flow in FLOWS],
+    "Busti": [flow + 45 for flow in FLOWS[:-2]] + [465, 465],
+}
+
+
+def history(site, hours):
+    start = NOW - timedelta(hours=hours)
+    return [(stamp, flow, rain) for stamp, flow, rain in
+            zip(DATES, HISTORY[site], RAIN_SERIES, strict=True) if start < stamp <= NOW]

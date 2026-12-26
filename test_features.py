@@ -21,3 +21,14 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual(demo.level(450), "Watch")
         self.assertEqual(demo.level(420, 60), "Alert")
         self.assertEqual(demo.level(500), "Alert")
+
+    def test_history_filters(self):
+        app = open_page("history")
+        app.selectbox[0].select("Gongar")
+        app.radio[0].set_value(24).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.dataframe[0].value), 4)
+        self.assertEqual(app.metric[0].value, "280 m³/s")
+        self.assertEqual(app.metric[2].value, f"{demo.RAIN} mm")
+        for name, flow, *_ in demo.STATIONS:
+            self.assertEqual(demo.history(name, 144)[-1][1], flow)
