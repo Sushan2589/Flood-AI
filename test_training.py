@@ -24,3 +24,26 @@ class ArchiveTests(unittest.TestCase):
             file.write_text(file.read_text().splitlines()[0])
             with self.assertRaises(ValueError):
                 download(2000, path)
+
+
+class LearningTests(unittest.TestCase):
+    def test_future_change_is_not_a_feature(self):
+        from services.learning import samples
+        rows = [sample(day) for day in days_in(2000)[:8]]
+        x, _ = samples(rows)
+        rows[-1] = sample(rows[-1].day, 900)
+        second, y = samples(rows)
+        self.assertTrue(x.equals(second))
+        self.assertEqual(y.iloc[0], 900)
+        with self.assertRaises(ValueError):
+            samples(rows[:4]+rows[5:])
+
+    def test_boundaries(self):
+        import pandas as pd
+        from services.learning import masks
+        dates = pd.Index([day for year in range(2019, 2024) for day in days_in(year)])
+        train, val, test = masks(dates)
+        self.assertEqual(str(dates[train][-1]), "2019-12-30")
+        self.assertEqual(str(dates[val][0]), "2020-01-01")
+        self.assertEqual(str(dates[val][-1]), "2022-12-30")
+        self.assertEqual(str(dates[test][0]), "2023-01-01")
