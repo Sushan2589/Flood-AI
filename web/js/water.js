@@ -4,12 +4,12 @@
     const sec = F.$('#water');
     const rain = F.$('#rainLines'), melt = F.$('#meltDrops');
     const r = F.rng(7);
-    for (let i = 0; i < 46; i++) {
-      const x = 90 + r() * 470, y = 70 + r() * 130;
+    for (let i = 0; i < 60; i++) {
+      const x = 20 + r() * 600, y = 20 + r() * 220;
       F.svg('line', { x1: x, y1: y, x2: x - 6, y2: y + 20, style: `animation-delay:${(-r() * 1.2).toFixed(2)}s` }, rain);
     }
-    for (let i = 0; i < 16; i++) {
-      const x = 270 + r() * 100, y = 120 + r() * 60;
+    for (let i = 0; i < 22; i++) {
+      const x = 80 + r() * 480, y = 150 + r() * 120;
       F.svg('circle', { cx: x, cy: y, r: 2 + r() * 2.5, style: `animation-delay:${(-r() * 3).toFixed(2)}s` }, melt);
     }
     const items = F.$$('#waterSteps li');

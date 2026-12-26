@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -127,22 +127,18 @@
       </div>
       <figure class="scene-art" aria-label="Diagram of rain, snowmelt and soil saturation feeding a river">
         <svg viewBox="0 0 640 460" id="waterArt" role="img" aria-label="Mountain cross-section showing rain falling, snow melting and soil soaking up water before it reaches the river.">
-          <defs>
-            <linearGradient id="wSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfeef5"/><stop offset="1" stop-color="#b9d8e6"/></linearGradient>
-            <linearGradient id="wSnow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe9f1"/></linearGradient>
-          </defs>
-          <rect width="640" height="460" fill="url(#wSky)" rx="18"/>
-          <g class="cloud"><ellipse cx="170" cy="60" rx="80" ry="22" fill="#fff" opacity=".9"/><ellipse cx="215" cy="48" rx="50" ry="22" fill="#fff" opacity=".9"/><ellipse cx="120" cy="52" rx="44" ry="17" fill="#fff" opacity=".9"/></g>
-          <path d="M0 460V300L110 200 190 250 300 110 400 210 470 170 640 300V460Z" fill="#6b7f78"/>
-          <path d="M300 110 262 160 285 152 300 178 322 150 345 160 400 210 360 150Z" fill="url(#wSnow)" class="snowcap"/>
-          <path d="M0 460V345Q120 290 260 330T520 340 640 330V460Z" fill="#2f5a46"/>
-          <path class="soil" d="M0 460V380Q150 350 300 375T640 370V460Z" fill="#3b2f23"/>
-          <path d="M320 460Q300 395 340 340T330 250" fill="none" stroke="#4fa3c7" stroke-width="10" stroke-linecap="round" class="stream"/>
-          <path d="M0 395Q160 360 320 400T640 395" fill="none" stroke="#4fa3c7" stroke-width="12" stroke-linecap="round" class="river-base"/>
-          <g class="rainlayer" stroke="#2f6f93" stroke-width="2" stroke-linecap="round" id="rainLines"></g>
-          <g class="meltlayer" fill="#4fa3c7" id="meltDrops"></g>
+          <image href="img/pheriche.jpg" width="640" height="460" preserveAspectRatio="xMidYMid slice" class="photo"/>
+          <rect width="640" height="460" fill="url(#wFade)"/>
+          <defs><linearGradient id="wFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c6dfeb" stop-opacity=".55"/><stop offset=".55" stop-color="#c6dfeb" stop-opacity="0"/><stop offset="1" stop-color="#0b2a3a" stop-opacity=".35"/></linearGradient></defs>
+          <path class="snowcap" d="M0 0" fill="none"/>
+          <path class="soil" d="M0 460V430H640V460Z" fill="#3b2f23" opacity=".0"/>
+          <path d="M330 460Q300 395 345 340T335 230" fill="none" stroke="#e8f6fc" stroke-width="7" stroke-linecap="round" class="stream"/>
+          <path d="M0 410Q160 372 330 412T640 400" fill="none" stroke="#4fa3c7" stroke-width="12" stroke-linecap="round" class="river-base"/>
+          <path d="M0 410Q160 372 330 412T640 400" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="14 22" stroke-linecap="round" class="river-flow"/>
+          <g class="rainlayer" stroke="#fff" stroke-width="2" stroke-linecap="round" id="rainLines"></g>
+          <g class="meltlayer" fill="#e8f6fc" id="meltDrops"></g>
         </svg>
-        <figcaption class="muted">Schematic illustration — not to scale.</figcaption>
+        <figcaption class="muted">Photo: Khumbu valley, Nepal. Rain, melt and flow overlays are illustrative.</figcaption>
       </figure>
     </div>
   </div>
