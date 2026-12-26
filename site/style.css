@@ -85,3 +85,31 @@ footer{font-size:10px;gap:20px;flex-wrap:wrap}
 }
 @media(min-aspect-ratio: 16/9){.painting{bottom:auto;top:0}}
 .credits{max-width:930px;padding:7vw var(--pad);margin:auto}.credits p{max-width:65ch}.about .spread{padding-block:6vw}
+
+.field{padding:4vw var(--pad) 7vw;min-height:90vh}
+.heading,.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.heading label{font-size:14px}
+select{margin-left:12px;font-weight:bold;font-size:17px;border-color:var(--ink)}
+.status,small{font:500 13px/1.55 DM,Arial,sans-serif;max-width:none}
+.status{margin:0 0 22px}
+.atlas{display:grid;gap:3vw;grid-template-columns:2.3fr 1fr}
+.map{position:relative;background:#e1e5ce}
+.map canvas{width:100%;display:block;cursor:crosshair}
+#gl:not(:empty){position:absolute;inset:0}
+#gl canvas{touch-action:none;cursor:grab}
+.tools{justify-content:flex-start;gap:8px;margin:14px 0}
+.tools button{padding:9px 12px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#locations{margin:16px 0 32px}
+#locations button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:17px 14px;border-width:0 0 1px}
+#locations button:hover{border-color:var(--red)}
+#siteinfo h3{margin:12px 0 2px}
+.weather{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 0;border-block:1px solid var(--line);margin-top:48px;gap:16px}
+.weather h3{margin:8px 0;color:var(--sea)}
+@media(max-width:900px){
+ .atlas{grid-template-columns:1fr;gap:26px}
+ .weather{grid-template-columns:repeat(2,1fr);font-size:14px}
+ .field{padding-block:38px}
+ .status{margin-block:16px}
+ .heading{gap:4px}
+}

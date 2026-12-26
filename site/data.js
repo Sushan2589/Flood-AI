@@ -1,0 +1,39 @@
+export const $ = s=>document.querySelector(s)
+export const fmt = n=>n==null?'Unavailable':n.toLocaleString('en-US',{maximumFractionDigits:2})
+export const names={tamakoshi:'Tamakoshi',koshi:'Koshi',karnali:'Karnali',narayani:'Narayani'}
+export const label = name=>name.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
+const select=$('#basin')
+const out=$('#readout')
+let attempt=0
+export function connect(render){
+  const choice=new URLSearchParams(location.search).get('basin')||sessionStorage.basin
+  select.innerHTML=Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')
+  if(Object.hasOwn(names,choice)) select.value=choice
+  async function update(){
+    const key=select.value, token=++attempt
+    sessionStorage.basin=key
+    history.replaceState(null,'','?basin='+key)
+    delete out.dataset.loaded
+    out.replaceChildren()
+    $('#status').textContent='Loading '+names[key]+' · Preparing data and verifying models…'
+    try{
+      const response=await fetch('/api/'+key,{signal:AbortSignal.timeout(120000)})
+      const d=await response.json()
+      if(token!==attempt)return
+      if(!response.ok)throw Error(d.detail||'Data unavailable')
+      $('#status').textContent='Open-Meteo / GloFAS · Modeled inputs through '+d.observations.date+' · Retrieved '+d.retrieved.slice(0,16).replace('T',' ')+' UTC'
+      render(d,out)
+      out.dataset.loaded='yes'
+    }catch(err){
+      if(token!==attempt)return
+      out.replaceChildren()
+      $('#status').textContent='No estimate available · '+err.message
+      const retry=document.createElement('button')
+      retry.textContent='Retry data request'
+      retry.onclick=update
+      out.append(retry)
+    }
+  }
+  select.onchange=update
+  update()
+}
