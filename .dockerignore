@@ -3,7 +3,7 @@
 !*.py
 test*.py
 !assets/
-!assets/*.png
+!assets/*.webp
 !assets/*.css
 !services/
 !services/*.py

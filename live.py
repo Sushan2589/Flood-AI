@@ -54,11 +54,15 @@ def outlook(snap, detailed=False):
     if detailed:
         site = st.selectbox("Forecast location", list(snap.flow), index=1)
     q = snap.flow[site]
-    st.subheader(f"{site} · {snap.today:%d %b %Y} UTC")
-    a, b, c, d = st.columns(4)
+    change = q[-1]-q[-2]
+    trend = "Rising" if change > 0 else "Falling" if change < 0 else "Steady"
+    st.html(f'<div class="trend"><div><strong>{site} · {trend}</strong>'
+            f'<br>Daily flow outlook for {snap.today:%d %b %Y} UTC</div>'
+            f'<div><strong>{change:+.2f} m³/s</strong><br>Tomorrow vs today</div></div>')
+    with st.container(key="live_metrics"):
+        a, b, c, d = st.columns(4)
     a.metric("Today · m³/s", f"{q[-2]:.2f}", border=True)
-    b.metric("Tomorrow · m³/s", f"{q[-1]:.2f}", f"{q[-1]-q[-2]:+.2f} vs today",
-             delta_color="off", border=True)
+    b.metric("Tomorrow · m³/s", f"{q[-1]:.2f}", border=True)
     c.metric("Singati rain · mm", f"{snap.rain[-1]:.1f}", border=True)
     d.metric("Soil moisture", "Unavailable" if snap.soil is None else f"{snap.soil:.1f}%", border=True)
     st.caption(f"Singati weather · {snap.days[-3]:%d %b} UTC · Daily precipitation and "
@@ -80,7 +84,7 @@ def outlook(snap, detailed=False):
         fig.update_layout(height=320, yaxis_title="m³/s", legend_orientation="h",
                           margin=dict(l=12, t=10, b=5, r=16))
         st.plotly_chart(fig, config={"displaylogo": False})
-    st.info("Flood probability and warning thresholds are unavailable for these estimates.")
+    st.caption("No flood probability or warning threshold is assigned to these grid estimates.")
     if detailed and site == "Singati":
         from model_panel import panel
         panel(snap)

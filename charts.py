@@ -3,7 +3,8 @@ from datetime import timedelta
 from pathlib import Path
 
 import plotly.graph_objects as go
-from PIL import Image
+from base64 import b64encode
+from functools import lru_cache
 
 from demo import DANGER, DATES, FLOWS, FORECAST, HIGH, LOW, NOW, STATIONS, TOMORROW, WATCH
 
@@ -37,11 +38,16 @@ def hydrograph():
     return fig
 
 
+@lru_cache(maxsize=1)
+def terrain_uri():
+    asset = Path(__file__).parent / "assets/terrain.webp"
+    return "data:image/webp;base64," + b64encode(asset.read_bytes()).decode("ascii")
+
+
 def basin(rows=STATIONS):
     fig = go.Figure()
-    with Image.open(Path(__file__).parent / "assets/terrain.png") as terrain:
-        fig.add_layout_image(source=terrain, xref="x", yref="y", x=0, y=1024,
-                             sizex=1536, sizey=1024, sizing="stretch", layer="below")
+    fig.add_layout_image(source=terrain_uri(), xref="x", yref="y", x=0, y=1024,
+                         sizex=1536, sizey=1024, sizing="stretch", layer="below")
     for name, flow, _, status, x, y in rows:
         watch = status == "Watch"
         fig.add_scatter(x=[x], y=[1024-y], mode="markers", name=name,

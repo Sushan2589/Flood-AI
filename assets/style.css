@@ -38,3 +38,33 @@ h2 small {float:right;color:#455875;background:#eef4fa;font-size:12px}
 .metrics span,.panel table {font-size:12px}
 [data-testid="stMainBlockContainer"] {padding:4rem 12px 2rem}
 }
+
+.trend {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    background:var(--card-bg);
+    border-left:4px solid #0d9488;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:.9rem;
+}
+.trend strong {font-size:1.15rem;letter-spacing:-.02em}
+.trend>div:last-child {text-align:right}
+[data-testid="stMetric"], [data-testid="stLayoutWrapper"] [data-testid="stVerticalBlockBorderWrapper"] {
+    font-variant-numeric:tabular-nums;
+}
+[data-testid="stMetric"] {background:var(--card-bg);border-radius:12px}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a {min-height:40px}
+#overview span {white-space:nowrap}
+@media(max-width:640px){
+    .trend {font-size:.77rem;padding:12px;gap:.5rem}
+    .trend strong {font-size:1rem}
+    .st-key-live_metrics [data-testid="stHorizontalBlock"] {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+    }
+    .st-key-live_metrics [data-testid="stColumn"] {min-width:0;width:100%}
+    .st-key-live_metrics [data-testid="stMetricValue"] {font-size:1.4rem}
+    .st-key-live_metrics [data-testid="stMetricLabel"] p {font-size:12px}
+}

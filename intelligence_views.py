@@ -6,9 +6,14 @@ from services.comparison import CANDIDATES, ROOT, detection, flags, performance,
 from services.learning import THRESHOLD
 
 
+@st.cache_data(show_spinner=False, max_entries=2)
+def cached_results(modified):
+    return read_holdout(ROOT/"holdout.csv")
+
+
 def historical():
     try:
-        data = read_holdout(ROOT/"holdout.csv")
+        data = cached_results((ROOT/"holdout.csv").stat().st_mtime_ns)
     except (OSError, ValueError, KeyError):
         st.warning("Daily results unavailable. Run download_history.py and benchmark.py to rebuild the local holdout.")
         st.markdown("**Published 2023–2025 results** · MAE in m³/s")

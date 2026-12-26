@@ -58,7 +58,7 @@ class ComparisonTests(unittest.TestCase):
     def test_summary_without_local_results(self):
         from unittest.mock import patch
         from streamlit.testing.v1 import AppTest
-        with patch("intelligence_views.read_holdout", side_effect=FileNotFoundError):
+        with patch("intelligence_views.cached_results", side_effect=FileNotFoundError):
             app = AppTest.from_file("views/intelligence.py", default_timeout=45).run()
             self.assertFalse(app.exception)
             self.assertIn("unavailable", app.warning[0].value)
