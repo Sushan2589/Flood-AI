@@ -38,7 +38,7 @@ with st.sidebar:
     st.divider()
     st.caption("Choose light or dark under ⋮ → Settings.")
     demo_mode = st.toggle("Use demo data", key="demo_mode")
-    connected = page.title in ("Overview", "Forecast")
+    connected = page.title in ("Overview", "Forecast", "History", "River map")
     if not connected:
         st.caption("This page uses isolated demo data.")
 
@@ -49,7 +49,12 @@ if connected and not demo_mode:
         st.warning(f"{reason} Demo fallback · Fictional data only. Use Refresh source to retry.")
 if snapshot:
     live.heading(page.title, snapshot)
-    live.outlook(snapshot, detailed=page.title == "Forecast")
+    if page.title == "History":
+        live.history(snapshot)
+    elif page.title == "River map":
+        live.river_map(snapshot)
+    else:
+        live.outlook(snapshot, detailed=page.title == "Forecast")
 else:
     page.run()
     st.caption("Fictional readings and alerts · No live warnings")

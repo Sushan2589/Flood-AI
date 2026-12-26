@@ -76,3 +76,26 @@ else:
             app = AppTest.from_file("app.py", default_timeout=60).run()
             self.assertIn("Demo fallback", app.warning[0].value)
             self.assertEqual(len(app.get("plotly_chart")), 2)
+
+    def test_live_map_and_archive(self):
+        from live import daily_frame, map_rows
+        from charts import station_map
+        snap = self.snapshot()
+        rows = map_rows(snap)
+        fig = station_map("Singati", rows=rows)
+        self.assertIn("7 m³/s", fig.data[1].hovertemplate)
+        self.assertNotIn("Watch", fig.data[1].hovertemplate)
+        frame = daily_frame(snap, "Gongar", 3)
+        self.assertEqual(frame["Discharge (m³/s)"].tolist(), [4, 5, 6])
+        self.assertEqual(frame.iloc[-1, 0], snap.today - timedelta(days=1))
+
+    def test_live_views(self):
+        with patch.object(api, "load", return_value=(self.snapshot(), None)):
+            app = AppTest.from_string("""
+import live
+snapshot, _ = live.source()
+live.history(snapshot)
+live.river_map(snapshot)
+""", default_timeout=60).run()
+            self.assertFalse(app.exception)
+            self.assertEqual(len(app.dataframe[0].value), 7)

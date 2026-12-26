@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from charts import basin, station_map
+from demo import SITES, STATIONS
 from services import telemetry
 
 ATTRIBUTION = ("[Open-Meteo](https://open-meteo.com/) · "
@@ -61,7 +63,12 @@ def outlook(snap, detailed=False):
     d.metric("Soil moisture", "Unavailable" if snap.soil is None else f"{snap.soil:.1f}%", border=True)
     st.caption(f"Singati weather · {snap.days[-3]:%d %b} UTC · Daily precipitation and "
                f"soil moisture at 23:00 (27–81 cm depth) · {snap.low:.1f} to {snap.high:.1f} °C")
-    with st.container(border=True):
+    chart, terrain = st.columns([1.25, 1]) if not detailed else (st, None)
+    if terrain:
+        with terrain.container(border=True):
+            st.subheader("Basin illustration")
+            st.plotly_chart(basin(map_rows(snap)).update_layout(height=320), theme=None)
+    with chart.container(border=True):
         st.subheader("Daily discharge")
         fig = go.Figure()
         for span, name, color, dash in [
@@ -75,3 +82,77 @@ def outlook(snap, detailed=False):
         st.plotly_chart(fig, config={"displaylogo": False})
     st.info("Flood probability and warning thresholds are unavailable for these estimates.")
     stations(snap)
+
+
+def map_rows(snap):
+    rows = []
+    for name, *_, x, y in STATIONS:
+        q = snap.flow[name]
+        trend = "Rising" if q[-2] > q[-3] else "Falling" if q[-2] < q[-3] else "Steady"
+        rows.append((name, q[-2], trend, "Modeled", x, y))
+    return rows
+
+
+def select_marker():
+    points = st.session_state.live_map.selection.points
+    if points:
+        st.session_state.live_site = points[-1]["customdata"]
+
+
+def river_map(snap):
+    rows = map_rows(snap)
+    controls, choices = st.columns([2, 1])
+    view = controls.radio("Map layer", ["Site coordinates", "Terrain illustration"], horizontal=True)
+    site = choices.selectbox("Location", list(SITES), index=1, key="live_site")
+    chart, info = st.columns([2, 1])
+    with chart:
+        if view == "Site coordinates":
+            labels = st.checkbox("Show station names", value=True)
+            fig = station_map(site, st.context.theme.type == "dark", labels, rows)
+            st.plotly_chart(fig, key="live_map", on_select=select_marker,
+                            selection_mode="points", theme=None)
+            st.caption("Select a location to explore the nearest modeled river cell.")
+        else:
+            st.plotly_chart(basin(rows).update_layout(height=460), theme=None)
+            st.caption("Illustration only. The river and markers are not georeferenced.")
+    with info.container(border=True):
+        lat, lon, kind, path = SITES[site]
+        q = snap.flow[site]
+        st.subheader(site)
+        st.caption(kind)
+        st.metric("Today · m³/s", f"{q[-2]:.2f}", f"{q[-2]-q[-3]:+.2f} vs yesterday",
+                  delta_color="off")
+        st.metric("Tomorrow · m³/s", f"{q[-1]:.2f}")
+        st.write(f"{lat}° N · {lon}° E")
+        st.link_button("DHM site record ↗", f"https://www.dhm.gov.np/hydrology/{path}")
+        st.caption("The model grid may represent a different stream than the local gauge.")
+    stations(snap)
+
+
+def daily_frame(snap, site, count):
+    return pd.DataFrame({
+        "Date (UTC)": snap.days[:-2],
+        "Location": site,
+        "Discharge (m³/s)": snap.flow[site][:-2],
+        "Singati precipitation (mm)": snap.rain,
+        "Source": "Open-Meteo / GloFAS",
+    }).tail(count)
+
+
+def history(snap):
+    left, right = st.columns(2)
+    site = left.selectbox("Location", list(snap.flow), index=1)
+    count = right.radio("Completed UTC days", [3, 7], index=1, horizontal=True)
+    frame = daily_frame(snap, site, count)
+    dates, _, discharge, rain, _ = frame.columns
+    a, b, c = st.columns(3)
+    a.metric("Peak daily flow", f"{frame[discharge].max():.2f} m³/s", border=True)
+    b.metric("Mean daily flow", f"{frame[discharge].mean():.2f} m³/s", border=True)
+    c.metric("Singati precipitation", f"{frame[rain].sum():.1f} mm", border=True)
+    st.subheader(f"{site} · Daily discharge (m³/s)")
+    st.line_chart(frame, x=dates, y=discharge, height=245)
+    st.subheader("Singati · Precipitation (mm)")
+    st.bar_chart(frame, x=dates, y=rain, color="#109e96", height=190)
+    st.download_button("Download filtered CSV", frame.to_csv(index=False).encode("utf-8-sig"),
+                       f"open-meteo-{site}-{count}d.csv", "text/csv")
+    st.dataframe(frame.iloc[::-1], hide_index=True)

@@ -37,12 +37,12 @@ def hydrograph():
     return fig
 
 
-def basin():
+def basin(rows=STATIONS):
     fig = go.Figure()
     with Image.open(Path(__file__).parent / "assets/terrain.png") as terrain:
         fig.add_layout_image(source=terrain, xref="x", yref="y", x=0, y=1024,
                              sizex=1536, sizey=1024, sizing="stretch", layer="below")
-    for name, flow, _, status, x, y in STATIONS:
+    for name, flow, _, status, x, y in rows:
         watch = status == "Watch"
         fig.add_scatter(x=[x], y=[1024-y], mode="markers", name=name,
                         marker=dict(size=16, color="#ffae12" if watch else "#102343",
@@ -58,7 +58,7 @@ def basin():
     return fig
 
 
-def station_map(selected, dark=False, labels=True):
+def station_map(selected, dark=False, labels=True, rows=STATIONS):
     """Offline longitude/latitude plot, scaled for the basin's central latitude."""
     from math import cos, radians
     from demo import SITES
@@ -66,7 +66,7 @@ def station_map(selected, dark=False, labels=True):
     ink = "#edf4ff" if dark else "#193454"
     grid = "rgba(127,150,177,.25)"
     fig = go.Figure()
-    for name, flow, _, status, *_ in STATIONS:
+    for name, flow, _, status, *_ in rows:
         lat, lon, *_ = SITES[name]
         focus = name == selected
         fig.add_scatter(
@@ -76,7 +76,7 @@ def station_map(selected, dark=False, labels=True):
             marker=dict(size=22 if focus else 15,
                         color="#f9aa22" if status == "Watch" else "#0aa794",
                         line=dict(width=3 if focus else 1, color=ink)),
-            hovertemplate=f"{name} · {status}<br>{flow} m³/s (demo)<extra></extra>",
+            hovertemplate=f"{name} · {status}<br>{flow} m³/s<extra></extra>",
         )
     fig.update_layout(
         height=460, margin=dict(l=72, t=18, b=62, r=24), font_color=ink,
