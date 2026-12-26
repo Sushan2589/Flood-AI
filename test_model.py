@@ -123,3 +123,28 @@ panel(SimpleNamespace(fetched=1, today=date(2026, 5, 2)))
                 app.button[0].click().run()
             self.assertFalse(app.metric)
             self.assertEqual(len(app.error), 1)
+
+
+class LocalBundleTests(unittest.TestCase):
+    def test_reference_regression(self):
+        from importlib.util import find_spec
+        from services.ensemble import artifact, load, predict
+        from services.model_inputs import Day
+
+        try:
+            artifact()
+        except FileNotFoundError:
+            self.skipTest("Local bundle not installed")
+        for package in ("joblib", "sklearn", "xgboost", "catboost", "lightgbm"):
+            if find_spec(package) is None:
+                self.skipTest("Optional model dependencies not installed")
+        # Synthetic dry window for regression testing, not a field observation.
+        rows = [Day(date(2026, 11, 10)+timedelta(days=i), .13, .58, .89 if i < 6 else .86,
+                    1.38, 0., 0, 18., 6., 0., 16., .25) for i in range(7)]
+        result = predict(load(), [rows])[0]
+        self.assertEqual(len(result.members), 6)
+        self.assertAlmostEqual(result.threshold, 6.69)
+        self.assertAlmostEqual(result.flow, .861574, places=4)
+        self.assertAlmostEqual(result.lower, .795333, places=4)
+        self.assertAlmostEqual(result.upper, .864652, places=4)
+        self.assertLess(result.score, .001)

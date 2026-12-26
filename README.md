@@ -30,7 +30,7 @@ Nepal's Department of Hydrology and Meteorology and the Copernicus Climate Data 
 
 ## Development status
 
-Overview, Forecast, River map and History request [Open-Meteo](https://open-meteo.com/) data by default. The dashboard shows modeled daily discharge for three locations, with weather for Singati. Tomorrow is the next UTC calendar day. No local AI model, flood probability, or validated warning thresholds are applied to this feed.
+Overview, Forecast, River map and History request [Open-Meteo](https://open-meteo.com/) data by default. The dashboard shows modeled daily discharge for three locations, with weather for Singati. Tomorrow is the next UTC calendar day. The optional local ensemble runs separately from this feed. Neither view provides operational warnings.
 
 - **Refresh source** requests both feeds again. The timestamp shows when the request started in Nepal time. It does not identify the model run.
 - **Use demo data** switches to a fixed fictional snapshot. If either required feed fails, the dashboard labels the fallback and uses the demo throughout the page. Use **Refresh source** to retry.
@@ -53,3 +53,17 @@ python -m venv .venv
 
 
 No API keys are required. Run the offline checks with `.\.venv\Scripts\python -m unittest` from the project root.
+
+
+## Optional local ensemble
+
+Install the extra dependencies in the existing environment and restart Streamlit.
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-model.txt
+.\.venv\Scripts\python -m streamlit run app.py
+```
+
+Open **Forecast**, select **Singati** with demo mode off, and choose **Run experimental model**. The app reads the original local bundle from `Reference Project/tamakoshi_ultimate_model.joblib` or the same trusted file under `models/`. The bundle is excluded from Git. A clean checkout without it can still run the standard dashboard. Never load untrusted joblib files.
+
+The model estimates today's UTC daily flow from yesterday's completed inputs. It uses a different Singati river cell from the main chart. Two retrospective comparisons favored persistence over this model. See [model validation](VALIDATION.md) for the results and limitations.
