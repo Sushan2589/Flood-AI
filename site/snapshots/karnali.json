@@ -1,0 +1,270 @@
+{
+  "basin": "karnali",
+  "retrieved": "2026-12-27T13:39:57.596979+00:00",
+  "source": "Open-Meteo / GloFAS",
+  "target": "2026-12-27",
+  "units": "m\u00b3/s",
+  "experimental": true,
+  "sites": [
+    {
+      "name": "karnali_chisapani",
+      "lat": 28.5917,
+      "lon": 81.2297,
+      "field": "q_target"
+    },
+    {
+      "name": "upper_karnali",
+      "lat": 28.902,
+      "lon": 81.395,
+      "field": "q_upper_karnali"
+    },
+    {
+      "name": "west_seti",
+      "lat": 28.98,
+      "lon": 81.092,
+      "field": "q_west_seti"
+    },
+    {
+      "name": "bheri",
+      "lat": 28.808,
+      "lon": 81.401,
+      "field": "q_bheri"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-12",
+      "q_target": 836.53
+    },
+    {
+      "date": "2026-11-13",
+      "q_target": 806.24
+    },
+    {
+      "date": "2026-11-14",
+      "q_target": 778.83
+    },
+    {
+      "date": "2026-11-15",
+      "q_target": 750.62
+    },
+    {
+      "date": "2026-11-16",
+      "q_target": 725.11
+    },
+    {
+      "date": "2026-11-17",
+      "q_target": 713.5
+    },
+    {
+      "date": "2026-11-18",
+      "q_target": 703.69
+    },
+    {
+      "date": "2026-11-19",
+      "q_target": 681.34
+    },
+    {
+      "date": "2026-11-20",
+      "q_target": 659.69
+    },
+    {
+      "date": "2026-11-21",
+      "q_target": 638.73
+    },
+    {
+      "date": "2026-11-22",
+      "q_target": 618.44
+    },
+    {
+      "date": "2026-11-23",
+      "q_target": 601.56
+    },
+    {
+      "date": "2026-11-24",
+      "q_target": 583.79
+    },
+    {
+      "date": "2026-11-25",
+      "q_target": 567.85
+    },
+    {
+      "date": "2026-11-26",
+      "q_target": 552.35
+    },
+    {
+      "date": "2026-11-27",
+      "q_target": 538.51
+    },
+    {
+      "date": "2026-11-28",
+      "q_target": 525.02
+    },
+    {
+      "date": "2026-11-29",
+      "q_target": 511.86
+    },
+    {
+      "date": "2026-11-30",
+      "q_target": 500.19
+    },
+    {
+      "date": "2026-12-01",
+      "q_target": 488.78
+    },
+    {
+      "date": "2026-12-02",
+      "q_target": 478.73
+    },
+    {
+      "date": "2026-12-03",
+      "q_target": 469.98
+    },
+    {
+      "date": "2026-12-04",
+      "q_target": 460.32
+    },
+    {
+      "date": "2026-12-05",
+      "q_target": 450.86
+    },
+    {
+      "date": "2026-12-06",
+      "q_target": 442.61
+    },
+    {
+      "date": "2026-12-07",
+      "q_target": 433.51
+    },
+    {
+      "date": "2026-12-08",
+      "q_target": 427.55
+    },
+    {
+      "date": "2026-12-09",
+      "q_target": 426.56
+    },
+    {
+      "date": "2026-12-10",
+      "q_target": 391.65
+    },
+    {
+      "date": "2026-12-11",
+      "q_target": 388.05
+    },
+    {
+      "date": "2026-12-12",
+      "q_target": 387.15
+    },
+    {
+      "date": "2026-12-13",
+      "q_target": 391.65
+    },
+    {
+      "date": "2026-12-14",
+      "q_target": 478.73
+    },
+    {
+      "date": "2026-12-15",
+      "q_target": 528.66
+    },
+    {
+      "date": "2026-12-16",
+      "q_target": 503.66
+    },
+    {
+      "date": "2026-12-17",
+      "q_target": 477.63
+    },
+    {
+      "date": "2026-12-18",
+      "q_target": 457.14
+    },
+    {
+      "date": "2026-12-19",
+      "q_target": 439.55
+    },
+    {
+      "date": "2026-12-20",
+      "q_target": 425.58
+    },
+    {
+      "date": "2026-12-21",
+      "q_target": 418.76
+    },
+    {
+      "date": "2026-12-22",
+      "q_target": 407.32
+    },
+    {
+      "date": "2026-12-23",
+      "q_target": 398.02
+    },
+    {
+      "date": "2026-12-24",
+      "q_target": 388.94
+    },
+    {
+      "date": "2026-12-25",
+      "q_target": 380.94
+    },
+    {
+      "date": "2026-12-26",
+      "q_target": 373.97
+    }
+  ],
+  "observations": {
+    "date": "2026-12-26",
+    "valley_rain_sum": 0.0,
+    "glacier_snowfall_sum": 1.96,
+    "soil": 0.3479583333333333,
+    "q_target": 373.97,
+    "q_upper_karnali": 155.31,
+    "q_west_seti": 229.14,
+    "q_bheri": 154.24
+  },
+  "forecast": {
+    "discharge": 364.36292412972324,
+    "persistence": 373.97,
+    "members": {
+      "xgboost": 366.6169738769531,
+      "lightgbm": 368.70816569524374,
+      "catboost": 382.464130401866,
+      "hist_gb": 363.13852669559117,
+      "extra_trees": 367.223368089464,
+      "res_mlp": 378.1800542453815
+    },
+    "weights": {
+      "xgboost": 0.0,
+      "lightgbm": 0.0,
+      "catboost": 0.0020135033410042524,
+      "hist_gb": 0.05868883803486824,
+      "extra_trees": 0.709902286529541,
+      "res_mlp": 0.2213173508644104
+    },
+    "intercept": -2.10986328125,
+    "feature_count": 92,
+    "melt_index": 0.0,
+    "saturation": 62.022536875237165,
+    "change": -6.96999999999997,
+    "acceleration": 1.0300000000000296,
+    "basin_rain": 0.04000000000000001
+  },
+  "risk": {
+    "level": "below watch",
+    "watch": 4375.7,
+    "danger": 5482.1
+  },
+  "anomalies": {
+    "upstream_change": -10.6099999999999,
+    "cutoff": 696.0,
+    "surge": false
+  },
+  "uncertainty": {
+    "lower": 361.5611501810552,
+    "upper": 401.18559004418285,
+    "recent_hits": 11,
+    "days": 15,
+    "calibrated": false
+  }
+}

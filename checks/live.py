@@ -27,6 +27,7 @@ def check(key):
     weighted = sum(value * forecast["weights"][name] for name, value in forecast["members"].items())
     assert isclose(forecast["intercept"] + weighted, forecast["discharge"], abs_tol=.001)
     print(key, target, round(forecast["discharge"], 3), "m3/s", flush=True)
+    return snapshot
 
 
 if __name__ == "__main__":

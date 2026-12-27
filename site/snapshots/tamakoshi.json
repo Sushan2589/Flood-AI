@@ -1,0 +1,263 @@
+{
+  "basin": "tamakoshi",
+  "retrieved": "2026-12-27T13:39:45.047271+00:00",
+  "source": "Open-Meteo / GloFAS",
+  "target": "2026-12-27",
+  "units": "m\u00b3/s",
+  "experimental": true,
+  "sites": [
+    {
+      "name": "tamakoshi_busti",
+      "lat": 27.58,
+      "lon": 86.036,
+      "field": "q_target"
+    },
+    {
+      "name": "upper_tamakoshi",
+      "lat": 27.86,
+      "lon": 86.16,
+      "field": "q_upper_tamakoshi"
+    },
+    {
+      "name": "rolwaling",
+      "lat": 27.93,
+      "lon": 86.33,
+      "field": "q_rolwaling"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-12",
+      "q_target": 72.28
+    },
+    {
+      "date": "2026-11-13",
+      "q_target": 70.61
+    },
+    {
+      "date": "2026-11-14",
+      "q_target": 68.02
+    },
+    {
+      "date": "2026-11-15",
+      "q_target": 65.99
+    },
+    {
+      "date": "2026-11-16",
+      "q_target": 63.86
+    },
+    {
+      "date": "2026-11-17",
+      "q_target": 61.95
+    },
+    {
+      "date": "2026-11-18",
+      "q_target": 60.09
+    },
+    {
+      "date": "2026-11-19",
+      "q_target": 58.29
+    },
+    {
+      "date": "2026-11-20",
+      "q_target": 56.68
+    },
+    {
+      "date": "2026-11-21",
+      "q_target": 54.98
+    },
+    {
+      "date": "2026-11-22",
+      "q_target": 53.2
+    },
+    {
+      "date": "2026-11-23",
+      "q_target": 51.6
+    },
+    {
+      "date": "2026-11-24",
+      "q_target": 50.05
+    },
+    {
+      "date": "2026-11-25",
+      "q_target": 48.55
+    },
+    {
+      "date": "2026-11-26",
+      "q_target": 47.08
+    },
+    {
+      "date": "2026-11-27",
+      "q_target": 45.67
+    },
+    {
+      "date": "2026-11-28",
+      "q_target": 44.29
+    },
+    {
+      "date": "2026-11-29",
+      "q_target": 43.16
+    },
+    {
+      "date": "2026-11-30",
+      "q_target": 41.95
+    },
+    {
+      "date": "2026-12-01",
+      "q_target": 40.98
+    },
+    {
+      "date": "2026-12-02",
+      "q_target": 39.83
+    },
+    {
+      "date": "2026-12-03",
+      "q_target": 38.81
+    },
+    {
+      "date": "2026-12-04",
+      "q_target": 37.82
+    },
+    {
+      "date": "2026-12-05",
+      "q_target": 36.84
+    },
+    {
+      "date": "2026-12-06",
+      "q_target": 35.98
+    },
+    {
+      "date": "2026-12-07",
+      "q_target": 35.06
+    },
+    {
+      "date": "2026-12-08",
+      "q_target": 34.24
+    },
+    {
+      "date": "2026-12-09",
+      "q_target": 33.51
+    },
+    {
+      "date": "2026-12-10",
+      "q_target": 41.46
+    },
+    {
+      "date": "2026-12-11",
+      "q_target": 41.27
+    },
+    {
+      "date": "2026-12-12",
+      "q_target": 40.98
+    },
+    {
+      "date": "2026-12-13",
+      "q_target": 40.5
+    },
+    {
+      "date": "2026-12-14",
+      "q_target": 43.16
+    },
+    {
+      "date": "2026-12-15",
+      "q_target": 45.99
+    },
+    {
+      "date": "2026-12-16",
+      "q_target": 45.13
+    },
+    {
+      "date": "2026-12-17",
+      "q_target": 43.16
+    },
+    {
+      "date": "2026-12-18",
+      "q_target": 42.05
+    },
+    {
+      "date": "2026-12-19",
+      "q_target": 41.17
+    },
+    {
+      "date": "2026-12-20",
+      "q_target": 40.4
+    },
+    {
+      "date": "2026-12-21",
+      "q_target": 39.83
+    },
+    {
+      "date": "2026-12-22",
+      "q_target": 39.55
+    },
+    {
+      "date": "2026-12-23",
+      "q_target": 39.36
+    },
+    {
+      "date": "2026-12-24",
+      "q_target": 39.27
+    },
+    {
+      "date": "2026-12-25",
+      "q_target": 39.18
+    },
+    {
+      "date": "2026-12-26",
+      "q_target": 38.9
+    }
+  ],
+  "observations": {
+    "date": "2026-12-26",
+    "valley_rain_sum": 0.0,
+    "glacier_snowfall_sum": 0.0,
+    "soil": 0.33037500000000003,
+    "q_target": 38.9,
+    "q_upper_tamakoshi": 21.34,
+    "q_rolwaling": 2.32
+  },
+  "forecast": {
+    "discharge": 47.316597758306166,
+    "persistence": 38.9,
+    "members": {
+      "xgboost": 39.817806243896484,
+      "lightgbm": 42.716715322035505,
+      "catboost": 38.33499364927229,
+      "hist_gb": 40.3694859541794,
+      "extra_trees": 40.752800072564014,
+      "res_mlp": 55.00346216413152
+    },
+    "weights": {
+      "xgboost": 0.14377792179584503,
+      "lightgbm": 0.0,
+      "catboost": 0.0653797909617424,
+      "hist_gb": 0.08191472291946411,
+      "extra_trees": 0.16384507715702057,
+      "res_mlp": 0.5328642725944519
+    },
+    "intercept": -0.208038330078125,
+    "feature_count": 85,
+    "melt_index": 14.697,
+    "saturation": 59.90946175860945,
+    "change": -0.28000000000000114,
+    "acceleration": -0.18999999999999773,
+    "basin_rain": 0.0
+  },
+  "risk": {
+    "level": "below watch",
+    "watch": 427.7,
+    "danger": 538.5
+  },
+  "anomalies": {
+    "upstream_change": -0.10000000000000142,
+    "cutoff": 61.2,
+    "surge": false
+  },
+  "uncertainty": {
+    "lower": 35.36398480069348,
+    "upper": 53.39054977969706,
+    "recent_hits": 4,
+    "days": 15,
+    "calibrated": false
+  }
+}

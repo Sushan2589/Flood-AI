@@ -79,3 +79,9 @@ node_modules/
 /site/lib/
 !/package.json
 !/package-lock.json
+
+# Reviewed, projected public research outputs only
+!/site/snapshots/tamakoshi.json
+!/site/snapshots/koshi.json
+!/site/snapshots/karnali.json
+!/site/snapshots/narayani.json
