@@ -1,0 +1,5 @@
+-r ../requirements.txt
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl#sha256=fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595

@@ -10,6 +10,18 @@ Explore daily river flow across Nepal, from snow and rain to a six-model researc
 
 GitHub Pages displays four precomputed research forecasts for **December 27, 2026 UTC**. The public browser does not run the private models. On Monitoring, **Check latest modeled flow** separately requests today's selected grid estimate from Open-Meteo. If the request fails, the saved values remain labeled. The warnings view is a simulation.
 
+## Streamlit Community Cloud
+
+Deploy `Sushan2589/Flood-AI` from `main` with entry point `cloud/streamlit_app.py` and **Python 3.13**. The adjacent requirements pin a Linux x86-64 CPU wheel. In Advanced settings, set this top-level secret using a fine-grained token restricted to **Contents read-only** on the private Flood-AI-models repository.
+
+```toml
+FLOODAI_MODEL_TOKEN = "<private read-only token>"
+```
+
+Keep the value out of Git. Rotate it in Streamlit before expiry. On first use the server downloads the selected bundle from the private research-v1 release, verifies its pinned SHA-256 digest and caches it outside the web root. A restart may require new downloads. Only one basin model stays cached in memory. Successful forecasts are reused for up to 30 minutes within the same UTC day. Missing credentials, download failures and upstream outages can prevent new forecasts. The separate Pages demo remains available.
+
+For local use with the API dependencies and original bundles configured below, run `python -m streamlit run cloud/streamlit_app.py`. Open `/journal/` for the site, `/docs` for the API, and `/api/health` for server status. Verify inference via `/api/tamakoshi`, `/api/koshi`, `/api/karnali` and `/api/narayani`. The journal uses the public Pages fonts and Three.js assets. No alert delivery is enabled.
+
 ## Refresh and verify GitHub Pages
 
 Start the private service below. Run `python checks/export_pages.py` from the project root to validate all four forecasts and export display fields only. Inspect the changes under `site/snapshots/`, update the date and coverage notes here and in DEVPOST.md, then commit the reviewed files. Snapshots do not refresh automatically. Never put Joblibs, API keys or raw training data in site/.
