@@ -18,10 +18,6 @@ from starlette.staticfiles import StaticFiles
 import api
 
 
-async def home(request):
-    return RedirectResponse("/journal/")
-
-
 async def asset(request):
     # Community Cloud doesn't run npm. Pages hosts the same locked public assets.
     name = request.path_params["name"]
@@ -33,9 +29,21 @@ async def asset(request):
 
 
 def main():
-    st.title("Flood AI")
-    st.link_button("Explore the river journal", "/journal/")
-    st.caption("Experimental forecasts only. No emergency alerts.")
+    st.set_page_config(page_title="Flood AI | Rivers of Nepal", layout="wide")
+    # Community Cloud waits for a Streamlit session before revealing the app.
+    # Resolve against the inner document so the hosting proxy prefix survives.
+    st.html("""<style>
+        [data-testid="stHeader"] {display:none}
+        [data-testid="stMainBlockContainer"] {padding:0; max-width:none}
+        iframe[title="Flood AI river journal"] {
+            position:fixed; inset:0; width:100%; height:100dvh; border:0;
+        }
+    </style>""")
+    st.iframe(
+        '<meta http-equiv="refresh" content="0; url=./journal/">'
+        '<a href="./journal/">Open Flood AI</a>',
+        height="stretch", alt="Flood AI river journal",
+    )
 
 
 journal = Starlette(routes=[
@@ -43,7 +51,6 @@ journal = Starlette(routes=[
     Mount("/", app=StaticFiles(directory=ROOT / "site", html=True)),
 ])
 app = st.App(main, routes=[
-    Route("/", home),
     Mount("/journal", app=journal),
     Route("/api/{path:path}", api.app, methods=["GET"]),
     Route("/docs", api.app),
