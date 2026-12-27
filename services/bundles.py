@@ -25,10 +25,13 @@ def path_for(key):
 def load(key):
     path = path_for(key)
     with LOCK:
+        if not path.exists() and os.getenv("FLOODAI_MODEL_TOKEN"):
+            from services.remote_models import install
+            install(path, PINS[key], os.environ["FLOODAI_MODEL_TOKEN"])
         return _read(key, path, path.stat().st_mtime_ns)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)
 def _read(key, path, modified):
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PINS[key]:

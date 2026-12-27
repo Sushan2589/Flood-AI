@@ -82,27 +82,33 @@ def evaluate(b, raw):
 @app.get("/api/{basin}")
 def snapshot(basin: str):
     """One consistent UTC snapshot with model locations, source, daily history and inference."""
-    b = model(basin)
+    if basin not in bundles.PINS:
+        raise HTTPException(404, "Unknown basin")
     with locks[basin]:
         now = datetime.now(timezone.utc)
         last = cache.get(basin)
         if last and last["target"] == now.date() and 0 <= (now-last["retrieved"]).total_seconds() < 1800:
             return last
-        try:
-            raw = hydro.collect(b, now.date())
-        except Exception as exc:
-            log.exception("Environmental data unavailable for %s", basin)
-            raise HTTPException(502, "Incomplete environmental data. Retry later.") from exc
-        try:
-            with bundles.LOCK:
-                result = evaluate(b, raw)
-        except Exception as exc:
-            log.exception("Inference failed for %s", basin)
-            raise HTTPException(503, "Forecast unavailable. Check model schema and runtime.") from exc
-        result.update(basin=basin, target=now.date(), retrieved=now, units="m³/s",
-                      source="Open-Meteo / GloFAS", experimental=True)
-        cache[basin] = result
-        return result
+        with bundles.LOCK:
+            return _calculate(basin, now)
+
+
+def _calculate(basin, now):
+    b = model(basin)
+    try:
+        raw = hydro.collect(b, now.date())
+    except Exception as exc:
+        log.exception("Environmental data unavailable for %s", basin)
+        raise HTTPException(502, "Incomplete environmental data. Retry later.") from exc
+    try:
+        result = evaluate(b, raw)
+    except Exception as exc:
+        log.exception("Inference failed for %s", basin)
+        raise HTTPException(503, "Forecast unavailable. Check model schema and runtime.") from exc
+    result.update(basin=basin, target=now.date(), retrieved=now, units="m³/s",
+                  source="Open-Meteo / GloFAS", experimental=True)
+    cache[basin] = result
+    return result
 
 
 class Section(str, Enum):
