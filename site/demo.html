@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A one-minute tour of Flood AI’s river monitoring and experimental forecasts for four river systems in Nepal.">
+<title>ForgeHacks demo — Flood AI</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./shell.js"></script>
+<style>
+main{padding:2rem var(--pad) 4rem;max-width:1360px;margin:auto}
+video{display:block;width:100%;max-height:70svh;background:#112f29;aspect-ratio:16/9;margin:1.4rem 0}
+summary{cursor:pointer;padding:1rem 0;font-weight:bold}
+details p{max-width:68ch}
+</style>
+</head>
+<body>
+<header></header>
+<main id="main">
+<div class="heading"><div class="label">Flood AI &nbsp; / &nbsp; ForgeHacks December 2026</div>
+<a href="./media/devpost.mp4" download>Download MP4 ↓</a></div>
+<h1 style="font-size:clamp(2rem,4vw,4rem)">Follow the <em>river.</em></h1>
+<video src="./media/devpost.mp4" controls playsinline preload="metadata" poster="./media/origin.webp" aria-label="Flood AI narrated walkthrough with on-screen English captions">
+<a href="./media/devpost.mp4">Watch the Flood AI video</a></video>
+<div class="heading"><small>01:04 · English narration and captions · Research demo</small>
+<a href="./monitor.html">Explore the map →</a></div>
+<details><summary>Video transcript</summary>
+<p>In Nepal, a sudden rise upstream can change the day for families downstream.</p>
+<p>Flood AI helps people explore that risk across four river systems, from the mountains to the valleys.</p>
+<p>Select a basin. The terrain shows where the model samples flow. These points are not physical gauges.</p>
+<p>We combine forty-five days of modeled river and weather data, including rain, snowfall and soil moisture.</p>
+<p>Here, we compare the next day's estimate with a simple baseline. What if the flow stays the same?</p>
+<p>Drag through the timeline. The red bar shows an experimental range, and we report how often it covered the flow.</p>
+<p>Five tree models and a residual network make separate estimates. Open one to see how much it contributes.</p>
+<p>The public site shares a dated forecast. We run the models privately, then publish only the results.</p>
+<p>Warnings stay in simulation. For real decisions, we direct people to Nepal's official flood information service.</p>
+</details>
+<small>AI-assisted narration and opening illustration. Karnali valley photographs adapted from Wang Lama Humla under CC BY-SA 4.0. <a href="./about.html#sources">Sources and licenses</a></small>
+</main>
+<footer></footer>
+</body></html>

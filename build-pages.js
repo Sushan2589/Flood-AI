@@ -1,7 +1,7 @@
 // Build a new, standalone directory without bundling private runtime files.
 import {copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const out='artifacts/pages/Flood-AI'
+const out=process.argv[2] || 'artifacts/pages/Flood-AI'
 mkdirSync('artifacts/pages',{recursive:true})
 mkdirSync(out)
 for(const dir of ['lib','media','snapshots'])mkdirSync(out+'/'+dir)
@@ -15,6 +15,7 @@ for(const f of readdirSync('site')){
 for(const [dir,pattern] of [['lib',/\.(woff2|txt|min\.js)$/],['media',/\.(png|webp)$/]]){
   for(const f of readdirSync('site/'+dir))if(pattern.test(f))copyFileSync('site/'+dir+'/'+f,out+'/'+dir+'/'+f)
 }
+copyFileSync('site/media/devpost.mp4',out+'/media/devpost.mp4')
 const dates=new Set()
 for(const k of ['tamakoshi','koshi','karnali','narayani']){
   const path='snapshots/'+k+'.json'

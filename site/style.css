@@ -167,3 +167,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .links b,.links small{display:block;margin:14px auto}
 @keyframes transfer{to{stroke-dashoffset:-36}}
 @media(max-width:900px){.network{grid-template-columns:1fr}.links button{overflow-wrap:anywhere}}
+
+.choices{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:28px}
+.choices .action{margin-top:0}
+.tour{font-size:15px;font-weight:700;background:#ffedcfe6;padding:9px 12px;border-radius:24px}
+@media(max-width:600px){
+ .choices{gap:8px;margin-top:18px}
+ .choices .action{padding:10px 15px;gap:6px;font-size:13px}
+ .tour{font-size:13px;padding-inline:6px}
+}
