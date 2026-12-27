@@ -6,7 +6,9 @@ Explore daily river flow across Nepal, from snow and rain to a six-model researc
 
 ## Public demo
 
-[Explore Flood AI](https://sushan2589.github.io/Flood-AI/) · [Watch the one-minute tour](https://sushan2589.github.io/Flood-AI/demo.html) · [Download the video](https://sushan2589.github.io/Flood-AI/media/devpost.mp4)
+[Explore Flood AI](https://flood-ai-nepal.streamlit.app/) · [Saved demo](https://sushan2589.github.io/Flood-AI/) · [Watch the one-minute tour](https://sushan2589.github.io/Flood-AI/demo.html) · [Download the video](https://sushan2589.github.io/Flood-AI/media/devpost.mp4)
+
+Streamlit serves the interactive journal and runs the Python forecasting API on demand. Choose a river on Forecast to request an estimate. The first request after a restart may take a few minutes. Check the retrieval time and input dates before interpreting a result.
 
 GitHub Pages displays four precomputed research forecasts for **December 27, 2026 UTC**. The public browser does not run the private models. On Monitoring, **Check latest modeled flow** separately requests today's selected grid estimate from Open-Meteo. If the request fails, the saved values remain labeled. The warnings view is a simulation.
 
