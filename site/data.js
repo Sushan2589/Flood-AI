@@ -16,9 +16,9 @@ export function connect(render){
     history.replaceState(null,'','?basin='+key)
     delete out.dataset.loaded
     out.replaceChildren()
-    $('#status').textContent='Loading '+names[key]+(published?' · Reading saved estimates…':' · Preparing data and verifying models…')
+    $('#status').textContent='Loading '+names[key]+(published?' · Reading saved estimates…':' · First load may take several minutes while we verify the model and fetch data…')
     try{
-      const response=await fetch(published?'./snapshots/'+key+'.json':'/api/'+key,{signal:AbortSignal.timeout(120000)})
+      const response=await fetch(published?'./snapshots/'+key+'.json':'/api/'+key,{signal:AbortSignal.timeout(published ? 120000 : 360000)})
       if(published && !response.ok)throw Error('Saved forecast unavailable')
       const d=await response.json()
       if(token!==attempt)return
