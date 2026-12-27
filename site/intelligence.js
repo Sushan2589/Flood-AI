@@ -28,5 +28,5 @@ connect((d,out)=>{
    <h2>${fmt(f.discharge)} <small>m³/s</small></h2></div>
    <div><p>Multiply each estimate by its coefficient, add those contributions and apply the intercept of ${fmt(f.intercept)} m³/s. The bars show discharge estimates. Two separate models estimate the lower and upper quantiles.</p>
    <p>The original training code is missing. Treat the reconstructed stack and its interval as research outputs.</p>
-   <a href="/forecast.html">Explore the range →</a></div></div>`
+   <a href="./forecast.html">Explore the range →</a></div></div>`
 })

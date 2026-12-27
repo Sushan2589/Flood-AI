@@ -3,7 +3,7 @@ import rivers from './water.js'
 const merc=lat=>Math.asinh(Math.tan(lat*Math.PI/180))
 const xy=({lat,lon})=>[(lon-79.7)/8.9,(merc(30.8)-merc(lat))/(merc(30.8)-merc(26.1))]
 const relief=new Image()
-relief.src='/media/relief.webp'
+relief.src='./media/relief.webp'
 let dispose
 connect((d,out)=>{
   dispose?.()
@@ -78,11 +78,35 @@ connect((d,out)=>{
     finally{depth.disabled=false}
   }
   dispose=()=>scene?.dispose()
+  if(document.documentElement.hasAttribute('data-snapshot')){
+    const button=document.createElement('button')
+    const result=document.createElement('p')
+    button.textContent='Check latest modeled flow'
+    result.className='status'
+    result.setAttribute('role','status')
+    out.querySelector('aside').append(button,result)
+    button.onclick=async()=>{
+      const s=sites[focus]
+      button.disabled=true
+      result.textContent='Requesting Open-Meteo…'
+      try{
+        const params=new URLSearchParams({latitude:s.lat,longitude:s.lon,daily:'river_discharge',forecast_days:1,timezone:'GMT'})
+        const response=await fetch('https://flood-api.open-meteo.com/v1/flood?'+params,{signal:AbortSignal.timeout(12000)})
+        const r=await response.json(), q=r.daily.river_discharge[0], day=r.daily.time[0]
+        if(!response.ok || !Number.isFinite(q) || q<0 || r.daily_units.river_discharge!=='m³/s' ||
+           r.utc_offset_seconds!==0 || day!==new Date().toISOString().slice(0,10) ||
+           !(Math.abs(r.latitude-s.lat)<=.05 && Math.abs(r.longitude-s.lon)<=.05))throw Error()
+        result.textContent=label(s.name)+' · '+day+' UTC · Open-Meteo '+fmt(q)+' m³/s. Saved AI results unchanged.'
+      }catch{result.textContent='Latest estimate unavailable. The map still shows the saved snapshot.'}
+      finally{button.disabled=false}
+    }
+    button.style.marginTop='14px'
+  }
   const m=d.observations
   const upstream=sites.slice(1)
   $('.network').innerHTML=`<div><div class="label">Upstream inputs</div><h3>What reaches the model?</h3>
     <p>Combined upstream discharge changed by ${fmt(d.anomalies.upstream_change)} m³/s over the last day. The model compares this with earlier flows to capture delayed changes.</p>
-    <a href="/forecast.html">Read the next-day estimate →</a></div>
+    <a href="./forecast.html">Read the next-day estimate →</a></div>
     <div class="links"><div>${upstream.map((s,i)=>`<button>${label(s.name)}<br><strong>${fmt(m[s.field])} m³/s</strong></button>`).join('')}</div>
     <svg viewBox="0 0 600 110" aria-hidden="true">${upstream.map((s,i)=>`<path d="M${600*(i+.5)/upstream.length} 0 Q${600*(i+.5)/upstream.length} 55 300 90 V110"/>`).join('')}</svg>
     <b>${label(sites[0].name)} · ${fmt(m.q_target)} m³/s</b>

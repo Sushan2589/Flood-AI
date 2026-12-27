@@ -2,7 +2,7 @@ import * as T from './lib/three.module.min.js'
 
 export async function build(host,base,sites){
   const height=new Image()
-  height.src='/media/height.png'
+  height.src='./media/height.png'
   await height.decode()
   const sampler=document.createElement('canvas')
   sampler.width=height.width;sampler.height=height.height

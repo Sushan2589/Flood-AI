@@ -6,10 +6,10 @@ connect((d,out)=>{
   out.innerHTML=`<div class="prediction"><section>
     <div class="label">${label(d.sites[0].name)} / ${d.target} UTC</div>
     <h2>${fmt(f.discharge)} <small>m³/s</small></h2>
-    <p>Experimental next-day estimate based on yesterday’s inputs. Repeating yesterday’s flow would give <b>${fmt(f.persistence)} m³/s</b>.</p>
+    <p>Experimental next-day estimate using inputs through ${d.observations.date}. Repeating that day’s flow would give <b>${fmt(f.persistence)} m³/s</b>.</p>
     <div class="interval"><b>Experimental range</b><h3>${band?fmt(u.lower)+' – '+fmt(u.upper)+' m³/s':'Unavailable'}</h3>
     <p>The padded quantiles covered ${u.recent_hits} of the last ${u.days} modeled days. This range has no verified coverage guarantee.</p></div>
-    <a href="/intelligence.html">See the model outputs →</a>
+    <a href="./intelligence.html">See the model outputs →</a>
     </section><section class="plot"><div class="tools"><b>Daily discharge · m³/s</b>
     <button aria-pressed="false">14 days</button><button aria-pressed="true">45 days</button></div>
     <div id="chart"></div>

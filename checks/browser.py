@@ -44,7 +44,7 @@ def exercise(browser, width):
             assert page.get_by_text("Weighted contribution", exact=False).last.is_visible()
         if route == "warnings":
             assert "Delivery disabled" in page.locator("main").inner_text()
-    page.route("**/api/*", lambda route: route.fulfill(status=503, json={"detail": "Test failure"}))
+    page.route("**/snapshots/*.json" if "Flood-AI" in BASE else "**/api/*", lambda route: route.fulfill(status=503, json={"detail": "Test failure"}))
     page.goto(BASE + "/warnings.html")
     page.get_by_text("Retry data request").wait_for()
     assert page.locator("a[href='tel:1155']").is_visible()
