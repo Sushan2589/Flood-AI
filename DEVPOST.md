@@ -1,47 +1,46 @@
-# Flood AI | What does a lower error hide?
+# Flood AI | Follow the river
 
 **Track** · AI for Social Good
 
-**Pitch** · Explore Nepal’s Tamakoshi river forecasts, compare models on high-flow days and rehearse alerts before trusting a prediction.
+**Pitch** · Follow water from the Himalayas to Nepal’s valleys. Compare six AI estimates, inspect their uncertainty and see where a forecast needs more evidence.
+
+[Try Flood AI](https://sushan2589.github.io/Flood-AI/) · [Watch the walkthrough](https://sushan2589.github.io/Flood-AI/demo.html) · [Source code](https://github.com/Sushan2589/Flood-AI)
 
 ## Inspiration
 
-Imagine reviewing two models for a municipal planning team. One has lower average error. The other catches more days when discharge crosses a threshold. Which would you want to see before a storm? We built Flood AI to put both results in front of the people asking that question.
+For a family living beside a river, a sudden change upstream can matter long before the water reaches a crossing. People downstream need to understand both how fast conditions are changing and whether a forecast is trustworthy. We built Flood AI for municipal teams, educators and communities exploring those questions in Nepal.
 
 ## What it does
 
-Explore modeled daily discharge at three locations, inspect recent history and compare today’s experimental estimates at Singati. Model Intelligence shows where the predictions diverge, which features the models relied on and how often they missed high flow. A separate simulator lets teams rehearse an upstream surge and preview an alert without sending it.
+Select Tamakoshi, Koshi, Karnali or Narayani. The terrain shows which locations contribute to the forecast. Trace an upstream input, scrub through 45 days of modeled discharge and compare the next-day estimate with persistence, the simple assumption that flow stays the same. Open a model to inspect its contribution to the combined estimate.
+
+The public site shows a saved run for December 27, 2026 UTC. The monitoring page can request a separate current modeled value from Open-Meteo. This never changes the historical AI forecast. The warning page shows simulated thresholds and points to Nepal’s official flood information service. No alerts are sent.
 
 ## How we built it
 
-We started with a pre-existing Tamakoshi forecasting project and its trained ensemble. The original model predates this entry. For ForgeHacks we rebuilt the Streamlit interface, added source validation and labeled fallback data, aligned the original model’s river cells and units, and built a historical comparison pipeline. We used Python, pandas, NumPy and Plotly with scikit-learn and gradient boosting libraries. We used AI assistance for development, the illustrative terrain and demo narration.
+We started with a pre-existing Tamakoshi prototype. We credit the original trained ensemble and the four supplied bundles as prior model assets. For ForgeHacks we built the monitoring and comparison tools, integrated the bundles, reconstructed their feature pipeline, tested a read-only FastAPI service and designed a new interactive river journey. We used AI assistance for development, the opening illustration and narration.
 
-We assembled 10,592 daily records from Open-Meteo covering 1997–2025. We trained four discharge regressors and two classifiers. We chose ExtraTrees on validation data and held out 2023–2025 for testing the new candidates.
+The private Python service combines daily Open-Meteo discharge and weather with lagged flow, rainfall, soil and glacier features. Five tree models and a residual neural network feed a Ridge regression. Separate quantile models estimate a range. The public site uses JavaScript, SVG and Three.js with generalized Natural Earth rivers and elevation derived from Mapzen terrain tiles. Only projected results and site assets go to GitHub Pages.
 
-## What surprised us
+## What we learned
 
-On 1,096 test days, ExtraTrees reduced mean absolute error from 0.1584 to 0.1441 m³/s compared with carrying yesterday’s flow forward. But it missed 11 of 28 high-flow days. The original ensemble missed nine. We kept the candidate experimental. The original training dates are unknown.
+In our earlier Singati experiment, ExtraTrees improved mean absolute error by 9.1% over persistence but missed 11 of 28 high-flow days. The original ensemble missed nine. That experiment is separate from the four-basin forecast shown here.
 
-## Limits and next steps
+For Koshi, the public demo’s experimental band covered only one of the last 15 modeled days. A range can look precise even when it misses frequently. We show the coverage count and keep warning delivery disabled.
 
-These are modeled river cells. The 6.69 m³/s research threshold has no established relationship to local danger levels. Before any operational use, we need gauge observations, real-time evaluation and local review of thresholds. No warnings are sent.
+## What comes next
 
-## Judge walkthrough
+We need the original training code to confirm reconstructed transformations, independent flood-season tests, gauge comparisons and locally validated thresholds. The project cannot determine which settlements will flood. Our goal is to help teams ask better questions about the evidence before acting.
 
-| Video time | Action |
+## Walkthrough
+
+| Time | What to look for |
 | --- | --- |
-| 0:00 | Check the source label and switch from Singati to Gongar on River map. |
-| 0:30 | Inspect History, then Model Intelligence and the held-out errors. |
-| 0:51 | Compare missed days, feature importance and current estimates. |
-| 1:20 | Select the upstream surge scenario and preview a notification. |
+| 0:00 | The journey from headwaters to downstream communities |
+| 0:07 | River selection, terrain and model locations |
+| 0:21 | Upstream relationships and weather inputs |
+| 0:28 | Forecast, persistence and the experimental range |
+| 0:42 | Six model estimates and the Ridge calculation |
+| 0:49 | Dated public results and simulated warnings |
 
-[Public repository](https://github.com/Sushan2589/Flood-AI) · [Benchmark](BENCHMARK.md) · [Deployment](DEPLOYMENT.md)
-
-The public checkout includes summary scores. The video shows the private release with trusted model files.
-
-## Organizer checklist for the team
-
-- Confirm team names, prior work attribution and permission to use the original ensemble.
-- Upload the narrated video to a public video host and check the link while signed out.
-- Include the public repository, screenshots, description and track. Add a hosted app link only after testing it.
-- Review the [submission requirements](https://forgehacks-december-2026.devpost.com/) and [rules](https://forgehacks-december-2026.devpost.com/rules) before submitting.
+[Model methodology](MODEL_GUIDE.md) · [Earlier Singati benchmark](BENCHMARK.md) · [Map and photography credits](https://sushan2589.github.io/Flood-AI/about.html#sources)

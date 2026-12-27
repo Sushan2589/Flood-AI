@@ -4,7 +4,27 @@ Explore daily river flow across Nepal, from snow and rain to a six-model researc
 
 ![Illustrated Himalayan opening of the Flood AI river journal](docs/journal.jpg)
 
-## Start the new website
+## Public demo
+
+[Explore Flood AI](https://sushan2589.github.io/Flood-AI/) · [Watch the one-minute tour](https://sushan2589.github.io/Flood-AI/demo.html) · [Download the video](https://sushan2589.github.io/Flood-AI/media/devpost.mp4)
+
+GitHub Pages displays four precomputed research forecasts for **December 27, 2026 UTC**. The public browser does not run the private models. On Monitoring, **Check latest modeled flow** separately requests today's selected grid estimate from Open-Meteo. If the request fails, the saved values remain labeled. The warnings view is a simulation.
+
+## Refresh and verify GitHub Pages
+
+Start the private service below. Run `python checks/export_pages.py` from the project root to validate all four forecasts and export display fields only. Inspect the changes under `site/snapshots/`, update the date and coverage notes here and in DEVPOST.md, then commit the reviewed files. Snapshots do not refresh automatically. Never put Joblibs, API keys or raw training data in site/.
+
+The [Pages workflow](.github/workflows/pages.yml) builds a static artifact on a standard GitHub-hosted Linux runner when main receives site or build changes. No private runtime or model credentials are needed. To preview after npm ci, run `node build-pages.js` from a clean checkout and `python -m http.server 8920 --bind 127.0.0.1 --directory artifacts/pages`, then visit [the local Pages preview](http://127.0.0.1:8920/Flood-AI/). Use an empty output path as the script argument for a repeat build.
+
+With Playwright installed, verify a Pages deployment using
+
+```powershell
+python checks/pages.py
+python checks/browser.py https://sushan2589.github.io/Flood-AI
+python checks/video.py
+```
+
+## Start the local website
 
 Use Python 3.13, Node.js with npm and PowerShell from this directory. If you already have the configured environment, skip the first three lines.
 
